@@ -1,0 +1,30 @@
+{%- doc -%}
+  Image with a branded placeholder when no image is chosen yet.
+
+  @param {object} [image] - Shopify image object
+  @param {string} [alt] - Alt text override
+  @param {string} [sizes] - Responsive sizes attribute
+  @param {string} [class] - Extra classes on the wrapper
+  @param {string} [placeholder] - placeholder_svg_tag name, e.g. product-apparel-1
+  @param {boolean} [eager] - Load immediately (above the fold)
+  @param {string} [style] - Inline style on the wrapper
+{%- enddoc -%}
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 990px) 33vw, 80vw'
+  assign placeholder = placeholder | default: 'lifestyle-1'
+  if eager
+    assign loading = 'eager'
+    assign priority = 'high'
+  else
+    assign loading = 'lazy'
+    assign priority = 'auto'
+  endif
+-%}
+<span class="vs-media {{ class }}"{% if style != blank %} style="{{ style }}"{% endif %}>
+  {%- if image != blank -%}
+    {%- assign alt_text = alt | default: image.alt | escape -%}
+    {{ image | image_url: width: 1800 | image_tag: widths: '360, 540, 720, 960, 1200, 1500, 1800', sizes: sizes, loading: loading, fetchpriority: priority, alt: alt_text }}
+  {%- else -%}
+    {{ placeholder | placeholder_svg_tag: 'placeholder-svg' }}
+  {%- endif -%}
+</span>

@@ -1,0 +1,7 @@
+{%- doc -%}
+  Previous/next buttons for a horizontal rail.
+
+  @param {string} label - What the rail contains, for screen readers
+{%- enddoc -%}
+<button type="button" class="vs-arr vs-arr--prev" data-vs-rail-prev aria-label="Previous {{ label }}">{% render 'vs-icon', name: 'arrow-left' %}</button>
+<button type="button" class="vs-arr vs-arr--next" data-vs-rail-next aria-label="Next {{ label }}">{% render 'vs-icon', name: 'arrow-right' %}</button>

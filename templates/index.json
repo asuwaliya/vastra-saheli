@@ -1,0 +1,844 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "vs-hero",
+      "settings": {
+        "eyebrow": "The Festive Edit 2026",
+        "heading": "Draped in <em>royal</em> elegance",
+        "heading_tag": "h1",
+        "subheading": "Handcrafted lehengas, sarees and suits for every celebration.",
+        "button_label": "Shop new arrivals",
+        "button_link": "shopify://collections/new-arrivals",
+        "button2_label": "Explore bridal",
+        "button2_link": "shopify://collections/bridal",
+        "overlay": 100,
+        "height": 680,
+        "height_mobile": 560
+      }
+    },
+    "trust": {
+      "type": "vs-trust-strip",
+      "settings": {},
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Free shipping",
+            "text": "On orders above ₹1,999"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "Easy returns",
+            "text": "7-day hassle-free returns"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "cod",
+            "title": "Cash on Delivery",
+            "text": "Available across India"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "Secure payments",
+            "text": "UPI, cards & net banking"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ]
+    },
+    "categories": {
+      "type": "vs-category-rail",
+      "settings": {
+        "eyebrow": "Curated for you",
+        "heading": "Shop by Category",
+        "background": "ivory",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "category_1": {
+          "type": "category",
+          "settings": {
+            "collection": "lehengas",
+            "label": "Lehengas",
+            "subtitle": "Explore"
+          }
+        },
+        "category_2": {
+          "type": "category",
+          "settings": {
+            "collection": "sarees",
+            "label": "Sarees",
+            "subtitle": "Explore"
+          }
+        },
+        "category_3": {
+          "type": "category",
+          "settings": {
+            "collection": "3-piece-suits",
+            "label": "3-Piece Suits",
+            "subtitle": "Explore"
+          }
+        },
+        "category_4": {
+          "type": "category",
+          "settings": {
+            "collection": "2-piece-suits",
+            "label": "2-Piece Suits",
+            "subtitle": "Explore"
+          }
+        },
+        "category_5": {
+          "type": "category",
+          "settings": {
+            "collection": "co-ord-sets",
+            "label": "Co-ord Sets",
+            "subtitle": "Explore"
+          }
+        },
+        "category_6": {
+          "type": "category",
+          "settings": {
+            "collection": "indo-western",
+            "label": "Indo-Western",
+            "subtitle": "Explore"
+          }
+        },
+        "category_7": {
+          "type": "category",
+          "settings": {
+            "collection": "anarkalis",
+            "label": "Anarkalis",
+            "subtitle": "Explore"
+          }
+        },
+        "category_8": {
+          "type": "category",
+          "settings": {
+            "collection": "shararas",
+            "label": "Shararas",
+            "subtitle": "Explore"
+          }
+        }
+      },
+      "block_order": [
+        "category_1",
+        "category_2",
+        "category_3",
+        "category_4",
+        "category_5",
+        "category_6",
+        "category_7",
+        "category_8"
+      ]
+    },
+    "just_arrived": {
+      "type": "vs-product-tabs",
+      "settings": {
+        "eyebrow": "Fresh from the atelier",
+        "heading": "Just Arrived",
+        "products_to_show": 8,
+        "columns": 4,
+        "button_label": "View all",
+        "background": "cream",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "label": "All",
+            "collection": "new-arrivals"
+          }
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "label": "Lehengas",
+            "collection": "lehengas"
+          }
+        },
+        "tab_3": {
+          "type": "tab",
+          "settings": {
+            "label": "Sarees",
+            "collection": "sarees"
+          }
+        },
+        "tab_4": {
+          "type": "tab",
+          "settings": {
+            "label": "Suits",
+            "collection": "3-piece-suits"
+          }
+        },
+        "tab_5": {
+          "type": "tab",
+          "settings": {
+            "label": "Co-ords",
+            "collection": "co-ord-sets"
+          }
+        }
+      },
+      "block_order": [
+        "tab_1",
+        "tab_2",
+        "tab_3",
+        "tab_4",
+        "tab_5"
+      ]
+    },
+    "best_sellers": {
+      "type": "vs-best-sellers",
+      "settings": {
+        "eyebrow": "Most loved",
+        "heading": "Our Best Sellers",
+        "lead": "The pieces our Sahelis keep coming back for.",
+        "button_label": "Shop all best sellers",
+        "button_link": "shopify://collections/best-sellers",
+        "background": "ivory",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "sold_text": "1.2k sold this month",
+            "hotspot1_label": "Hand zardozi",
+            "hotspot1_detail": "Over 40 hours of work",
+            "hotspot1_x": 40,
+            "hotspot1_y": 36,
+            "hotspot2_label": "Pure silk dupatta",
+            "hotspot2_detail": "",
+            "hotspot2_x": 60,
+            "hotspot2_y": 58
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "sold_text": "980 sold this month",
+            "hotspot1_label": "Hand zardozi",
+            "hotspot1_detail": "Over 40 hours of work",
+            "hotspot1_x": 40,
+            "hotspot1_y": 36,
+            "hotspot2_label": "Pure silk dupatta",
+            "hotspot2_detail": "",
+            "hotspot2_x": 60,
+            "hotspot2_y": 58
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "sold_text": "860 sold this month",
+            "hotspot1_label": "Hand zardozi",
+            "hotspot1_detail": "Over 40 hours of work",
+            "hotspot1_x": 40,
+            "hotspot1_y": 36,
+            "hotspot2_label": "Pure silk dupatta",
+            "hotspot2_detail": "",
+            "hotspot2_x": 60,
+            "hotspot2_y": 58
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "sold_text": "740 sold this month",
+            "hotspot1_label": "Hand zardozi",
+            "hotspot1_detail": "Over 40 hours of work",
+            "hotspot1_x": 40,
+            "hotspot1_y": 36,
+            "hotspot2_label": "Pure silk dupatta",
+            "hotspot2_detail": "",
+            "hotspot2_x": 60,
+            "hotspot2_y": 58
+          }
+        },
+        "product_5": {
+          "type": "product",
+          "settings": {
+            "sold_text": "610 sold this month",
+            "hotspot1_label": "Hand zardozi",
+            "hotspot1_detail": "Over 40 hours of work",
+            "hotspot1_x": 40,
+            "hotspot1_y": 36,
+            "hotspot2_label": "Pure silk dupatta",
+            "hotspot2_detail": "",
+            "hotspot2_x": 60,
+            "hotspot2_y": 58
+          }
+        },
+        "product_6": {
+          "type": "product",
+          "settings": {
+            "sold_text": "540 sold this month",
+            "hotspot1_label": "Hand zardozi",
+            "hotspot1_detail": "Over 40 hours of work",
+            "hotspot1_x": 40,
+            "hotspot1_y": 36,
+            "hotspot2_label": "Pure silk dupatta",
+            "hotspot2_detail": "",
+            "hotspot2_x": 60,
+            "hotspot2_y": 58
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4",
+        "product_5",
+        "product_6"
+      ]
+    },
+    "budget": {
+      "type": "vs-budget-rail",
+      "settings": {
+        "eyebrow": "Luxury for every budget",
+        "heading": "Shop by Budget",
+        "background": "cream",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "tier_1": {
+          "type": "tier",
+          "settings": {
+            "eyebrow": "Under",
+            "price": "₹2,999",
+            "note": "Everyday kurtas & co-ords",
+            "link": "/collections/all?filter.v.price.lte=2999"
+          }
+        },
+        "tier_2": {
+          "type": "tier",
+          "settings": {
+            "eyebrow": "Under",
+            "price": "₹4,999",
+            "note": "Festive suits & sarees",
+            "link": "/collections/all?filter.v.price.lte=4999"
+          }
+        },
+        "tier_3": {
+          "type": "tier",
+          "settings": {
+            "eyebrow": "Under",
+            "price": "₹9,999",
+            "note": "Anarkalis & shararas",
+            "link": "/collections/all?filter.v.price.lte=9999"
+          }
+        },
+        "tier_4": {
+          "type": "tier",
+          "settings": {
+            "eyebrow": "Under",
+            "price": "₹19,999",
+            "note": "Statement lehengas",
+            "link": "/collections/all?filter.v.price.lte=19999"
+          }
+        },
+        "tier_5": {
+          "type": "tier",
+          "settings": {
+            "eyebrow": "Above",
+            "price": "₹20,000",
+            "note": "Bridal couture",
+            "link": "/collections/all?filter.v.price.gte=20000"
+          }
+        }
+      },
+      "block_order": [
+        "tier_1",
+        "tier_2",
+        "tier_3",
+        "tier_4",
+        "tier_5"
+      ]
+    },
+    "occasions": {
+      "type": "vs-occasions",
+      "settings": {
+        "eyebrow": "Dressed for the moment",
+        "heading": "Shop by Occasion",
+        "background": "dark",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "occasion_1": {
+          "type": "occasion",
+          "settings": {
+            "title": "Wedding",
+            "script": "for the big day",
+            "description": "Heirloom lehengas and silk sarees, hand-embellished for the day you'll remember forever.",
+            "collection": "wedding",
+            "button_label": "Shop the edit"
+          }
+        },
+        "occasion_2": {
+          "type": "occasion",
+          "settings": {
+            "title": "Sangeet",
+            "script": "dance the night",
+            "description": "Flared shararas and twirl-ready lehengas with mirror work that catches every light.",
+            "collection": "sangeet",
+            "button_label": "Shop the edit"
+          }
+        },
+        "occasion_3": {
+          "type": "occasion",
+          "settings": {
+            "title": "Mehendi",
+            "script": "sunlit & joyful",
+            "description": "Breezy greens and marigold yellows in airy fabrics for long afternoon celebrations.",
+            "collection": "mehendi",
+            "button_label": "Shop the edit"
+          }
+        },
+        "occasion_4": {
+          "type": "occasion",
+          "settings": {
+            "title": "Festive",
+            "script": "lights & celebration",
+            "description": "Diwali, Eid and Teej-ready suits and sarees in rich jewel tones.",
+            "collection": "festive",
+            "button_label": "Shop the edit"
+          }
+        },
+        "occasion_5": {
+          "type": "occasion",
+          "settings": {
+            "title": "Office",
+            "script": "polished everyday",
+            "description": "Elegant kurta sets and co-ords that move from desk to dinner.",
+            "collection": "office-wear",
+            "button_label": "Shop the edit"
+          }
+        }
+      },
+      "block_order": [
+        "occasion_1",
+        "occasion_2",
+        "occasion_3",
+        "occasion_4",
+        "occasion_5"
+      ]
+    },
+    "craft": {
+      "type": "vs-image-text",
+      "settings": {
+        "frame": "offset",
+        "reverse": false,
+        "eyebrow": "Our craft",
+        "heading": "Made by hand, made to last",
+        "text": "<p>Every Vastra Saheli piece is cut, embroidered and finished by artisan families across Lucknow, Jaipur and Banaras — techniques passed down for generations, made for the way you live now.</p>",
+        "background": "ivory",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "200+",
+            "label": "Artisans"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "40 hrs",
+            "label": "Per bridal piece"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "12",
+            "label": "Craft clusters"
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "label": "Our story",
+            "link": "/pages/about",
+            "style": "wine"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "button_4"
+      ]
+    },
+    "saree_story": {
+      "type": "vs-image-text",
+      "settings": {
+        "frame": "arch",
+        "reverse": true,
+        "eyebrow": "The Saree Story",
+        "script": "six yards of poetry",
+        "heading": "Woven in Banaras, worn everywhere",
+        "text": "<p>From Katan silk to Kanjeevaram, discover drapes chosen for their weave, weight and the way they fall.</p>",
+        "background": "cream",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "tick_1": {
+          "type": "tick",
+          "settings": {
+            "text": "Silk Mark certified pure silks"
+          }
+        },
+        "tick_2": {
+          "type": "tick",
+          "settings": {
+            "text": "Pre-draped options available"
+          }
+        },
+        "tick_3": {
+          "type": "tick",
+          "settings": {
+            "text": "Blouse piece included"
+          }
+        },
+        "button_4": {
+          "type": "button",
+          "settings": {
+            "label": "Shop sarees",
+            "link": "shopify://collections/sarees",
+            "style": "wine"
+          }
+        }
+      },
+      "block_order": [
+        "tick_1",
+        "tick_2",
+        "tick_3",
+        "button_4"
+      ]
+    },
+    "reviews": {
+      "type": "vs-testimonials",
+      "settings": {
+        "eyebrow": "Customer love",
+        "heading": "Loved by 50,000+ Sahelis",
+        "proofline": "<b>4.8/5</b> average from 6,200+ verified reviews",
+        "background": "ivory",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "50k+",
+            "label": "Happy customers"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "4.8★",
+            "label": "Average rating"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "120+",
+            "label": "Cities delivered"
+          }
+        },
+        "stat_4": {
+          "type": "stat",
+          "settings": {
+            "value": "98%",
+            "label": "Would recommend"
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "The embroidery is even more beautiful in person. I got compliments all night at my cousin's sangeet.",
+            "name": "Priya S.",
+            "location": "Jaipur",
+            "product": "Wine Zardozi Lehenga"
+          }
+        },
+        "review_6": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "Fabric quality is superb and the fit was perfect using the size guide. Delivery was quicker than promised.",
+            "name": "Ananya R.",
+            "location": "Bengaluru",
+            "product": "Rose Chanderi 3-Piece Suit"
+          }
+        },
+        "review_7": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "The saree drapes beautifully and the blouse piece is generous. Packaging felt truly premium.",
+            "name": "Meera K.",
+            "location": "Pune",
+            "product": "Banarasi Katan Silk Saree"
+          }
+        },
+        "review_8": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "Ordered COD for my mother's birthday — she loved it. Support on WhatsApp was very helpful.",
+            "name": "Fatima Z.",
+            "location": "Lucknow",
+            "product": "Ivory Chikankari Anarkali"
+          }
+        },
+        "review_9": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "quote": "My go-to for office co-ords now. Comfortable, elegant and they wash well.",
+            "name": "Sneha P.",
+            "location": "Mumbai",
+            "product": "Sage Linen Co-ord Set"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4",
+        "review_5",
+        "review_6",
+        "review_7",
+        "review_8",
+        "review_9"
+      ]
+    },
+    "confidence": {
+      "type": "vs-confidence",
+      "settings": {
+        "eyebrow": "Our promise",
+        "heading": "Shop with Confidence",
+        "show_payments": true,
+        "payments_label": "100% secure payments",
+        "background": "cream",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "badge_1": {
+          "type": "badge",
+          "settings": {
+            "icon": "badge",
+            "title": "Authentic craft",
+            "text": "Sourced directly from artisan clusters"
+          }
+        },
+        "badge_2": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield",
+            "title": "Quality checked",
+            "text": "Every piece inspected before dispatch"
+          }
+        },
+        "badge_3": {
+          "type": "badge",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "256-bit SSL & trusted gateways"
+          }
+        },
+        "badge_4": {
+          "type": "badge",
+          "settings": {
+            "icon": "return",
+            "title": "7-day returns",
+            "text": "Easy pickup from your doorstep"
+          }
+        },
+        "badge_5": {
+          "type": "badge",
+          "settings": {
+            "icon": "cod",
+            "title": "Cash on Delivery",
+            "text": "Pay when your order arrives"
+          }
+        },
+        "badge_6": {
+          "type": "badge",
+          "settings": {
+            "icon": "chat",
+            "title": "Styling help",
+            "text": "Real people on WhatsApp"
+          }
+        }
+      },
+      "block_order": [
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "badge_4",
+        "badge_5",
+        "badge_6"
+      ]
+    },
+    "instagram": {
+      "type": "vs-instagram",
+      "settings": {
+        "eyebrow": "#VastraSaheli",
+        "heading": "Styled by You",
+        "lead": "Tag us to be featured.",
+        "handle": "@vastrasaheli",
+        "show_filter": true,
+        "background": "dark",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "post_1": {
+          "type": "post",
+          "settings": {
+            "kind": "reel",
+            "caption": "Customer styling a Vastra Saheli outfit",
+            "stat": "♥ 2.4k"
+          }
+        },
+        "post_2": {
+          "type": "post",
+          "settings": {
+            "kind": "post",
+            "caption": "Customer styling a Vastra Saheli outfit",
+            "stat": "♥ 1.8k"
+          }
+        },
+        "post_3": {
+          "type": "post",
+          "settings": {
+            "kind": "reel",
+            "caption": "Customer styling a Vastra Saheli outfit",
+            "stat": "♥ 3.1k"
+          }
+        },
+        "post_4": {
+          "type": "post",
+          "settings": {
+            "kind": "post",
+            "caption": "Customer styling a Vastra Saheli outfit",
+            "stat": "♥ 960"
+          }
+        },
+        "post_5": {
+          "type": "post",
+          "settings": {
+            "kind": "reel",
+            "caption": "Customer styling a Vastra Saheli outfit",
+            "stat": "♥ 2.2k"
+          }
+        },
+        "post_6": {
+          "type": "post",
+          "settings": {
+            "kind": "post",
+            "caption": "Customer styling a Vastra Saheli outfit",
+            "stat": "♥ 1.3k"
+          }
+        },
+        "post_7": {
+          "type": "post",
+          "settings": {
+            "kind": "reel",
+            "caption": "Customer styling a Vastra Saheli outfit",
+            "stat": "♥ 4.0k"
+          }
+        },
+        "post_8": {
+          "type": "post",
+          "settings": {
+            "kind": "post",
+            "caption": "Customer styling a Vastra Saheli outfit",
+            "stat": "♥ 1.1k"
+          }
+        }
+      },
+      "block_order": [
+        "post_1",
+        "post_2",
+        "post_3",
+        "post_4",
+        "post_5",
+        "post_6",
+        "post_7",
+        "post_8"
+      ]
+    },
+    "newsletter": {
+      "type": "vs-newsletter",
+      "settings": {
+        "eyebrow": "Join the Saheli circle",
+        "heading": "Be the first to know",
+        "lead": "Early access to new collections, private sales and styling notes. No spam, ever.",
+        "button_label": "Subscribe",
+        "success": "Thank you for joining. Look out for our welcome note in your inbox.",
+        "note": "By subscribing you agree to our <a href=\"/policies/privacy-policy\">Privacy Policy</a>.",
+        "background": "wine",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "categories",
+    "just_arrived",
+    "best_sellers",
+    "budget",
+    "occasions",
+    "craft",
+    "saree_story",
+    "reviews",
+    "confidence",
+    "instagram",
+    "newsletter"
+  ]
+}

@@ -1,0 +1,118 @@
+<section class="vs-section vs-section--{{ section.settings.background }}" style="--vs-pad-top: {{ section.settings.padding_top }}px; --vs-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="vs-wrap">
+
+    <div style="width: 100%; max-width: {{ section.settings.width }}px; display: flex; flex-direction: column; gap: 18px; text-align: {{ section.settings.align }};">
+      {%- if section.settings.heading != blank -%}<h2 class="vs-h2" style="font-size: 32px;">{{ section.settings.heading }}</h2>{%- endif -%}
+      <div class="vs-rte" style="font-size: 16px; line-height: 1.75; color: #4E4440;">
+        {%- if section.settings.use_description and collection.description != blank -%}{{ collection.description }}{%- elsif section.settings.use_description and page.content != blank -%}{{ page.content }}{%- else -%}{{ section.settings.text }}{%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VS · Rich text",
+  "tag": "div",
+  "class": "vs-shopify-section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Use this space for helpful, keyword-rich copy about the collection — fabrics, occasions and styling tips.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_description",
+      "label": "Use collection description or page content",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "width",
+      "label": "Max width",
+      "min": 600,
+      "max": 1200,
+      "step": 40,
+      "unit": "px",
+      "default": 880
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "ivory",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        },
+        {
+          "value": "wine",
+          "label": "Wine"
+        },
+        {
+          "value": "dark",
+          "label": "Deep wine"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 72
+    }
+  ],
+  "presets": [
+    {
+      "name": "VS · Rich text"
+    }
+  ]
+}
+{% endschema %}

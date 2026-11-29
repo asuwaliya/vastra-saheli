@@ -1,0 +1,187 @@
+<section class="vs-section vs-section--{{ section.settings.background }}" style="--vs-pad-top: {{ section.settings.padding_top }}px; --vs-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="vs-wrap">
+
+    {% render 'vs-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, lead: section.settings.lead %}
+    <div class="vs-rail" data-vs-rail style="--vs-arr-top: 196px;">
+      <ul class="vs-track" data-vs-track role="list" style="list-style: none; margin: 0; padding: 0;">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>
+            <a class="vs-budget" href="{{ block.settings.link | default: routes.all_products_collection_url }}">
+              {% render 'vs-media', image: block.settings.image, alt: '', sizes: '280px', class: 'vs-zoom', placeholder: 'collection-apparel-2' %}
+              <span class="vs-budget__shade"></span>
+              <span class="vs-budget__ring"></span>
+              <span class="vs-budget__body">
+                <span class="vs-eb">{{ block.settings.eyebrow }}</span>
+                <span class="vs-budget__price">{{ block.settings.price }}</span>
+                {%- if block.settings.note != blank -%}<span class="vs-budget__note">{{ block.settings.note }}</span>{%- endif -%}
+                <span class="vs-budget__cta">Shop now</span>
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {% render 'vs-rail-arrows', label: 'price ranges' %}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VS · Shop by budget",
+  "tag": "div",
+  "class": "vs-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Luxury for every budget"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Budget"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "lead",
+      "label": "Intro line"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "ivory",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        },
+        {
+          "value": "wine",
+          "label": "Wine"
+        },
+        {
+          "value": "dark",
+          "label": "Deep wine"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Price range",
+      "settings": [
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Small label",
+          "default": "Under"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "₹2,999"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Note",
+          "default": "Everyday kurtas & co-ords"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Tip: link to a collection filtered by price, e.g. /collections/all?filter.v.price.lte=2999"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Portrait, about 560 × 880 px."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VS · Shop by budget",
+      "blocks": [
+        {
+          "type": "tier",
+          "settings": {
+            "eyebrow": "Under",
+            "price": "₹2,999",
+            "note": "Everyday kurtas & co-ords"
+          }
+        },
+        {
+          "type": "tier",
+          "settings": {
+            "eyebrow": "Under",
+            "price": "₹4,999",
+            "note": "Festive suits & sarees"
+          }
+        },
+        {
+          "type": "tier",
+          "settings": {
+            "eyebrow": "Under",
+            "price": "₹9,999",
+            "note": "Anarkalis & shararas"
+          }
+        },
+        {
+          "type": "tier",
+          "settings": {
+            "eyebrow": "Under",
+            "price": "₹19,999",
+            "note": "Statement lehengas"
+          }
+        },
+        {
+          "type": "tier",
+          "settings": {
+            "eyebrow": "Above",
+            "price": "₹20,000",
+            "note": "Bridal couture"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

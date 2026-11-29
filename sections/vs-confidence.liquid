@@ -1,0 +1,294 @@
+<section class="vs-section vs-section--{{ section.settings.background }}" style="--vs-pad-top: {{ section.settings.padding_top }}px; --vs-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="vs-wrap">
+
+    {% render 'vs-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, lead: section.settings.lead %}
+    {%- assign badges = section.blocks | where: 'type', 'badge' -%}
+    <ul class="vs-badges" role="list" style="list-style: none; margin: 0; padding: 0; --vs-badge-count: {{ badges.size | at_least: 1 }};">
+      {%- for block in badges -%}
+        <li class="vs-badge" {{ block.shopify_attributes }}>
+          <span class="vs-icon-ring">{% render 'vs-icon', name: block.settings.icon %}</span>
+          <b>{{ block.settings.title }}</b><span>{{ block.settings.text }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if section.settings.show_payments and shop.enabled_payment_types.size > 0 -%}
+      <div class="vs-payments">
+        <span class="vs-eb" style="width: 100%; text-align: center; margin-bottom: 8px;">{{ section.settings.payments_label }}</span>
+        {%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag }}{%- endfor -%}
+      </div>
+    {%- endif -%}
+    {%- assign press = section.blocks | where: 'type', 'press' -%}
+    {%- if press.size > 0 -%}
+      <div class="vs-press">
+        <span class="vs-eb" style="width: 100%; text-align: center;">As featured in</span>
+        {%- for block in press -%}
+          {%- if block.settings.image != blank -%}{{ block.settings.image | image_url: height: 64 | image_tag: loading: 'lazy', alt: block.settings.name, height: 32 }}{%- else -%}<b class="vs-h2" style="font-size: 22px;" {{ block.shopify_attributes }}>{{ block.settings.name }}</b>{%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VS · Shop with confidence",
+  "tag": "div",
+  "class": "vs-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Our promise"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop with Confidence"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "lead",
+      "label": "Intro line"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payments",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "payments_label",
+      "label": "Payments label",
+      "default": "100% secure payments"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "cream",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        },
+        {
+          "value": "wine",
+          "label": "Wine"
+        },
+        {
+          "value": "dark",
+          "label": "Deep wine"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Promise",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "shield",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "return",
+              "label": "Return"
+            },
+            {
+              "value": "cod",
+              "label": "Cod"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "check",
+              "label": "Check"
+            },
+            {
+              "value": "needle",
+              "label": "Needle"
+            },
+            {
+              "value": "lock",
+              "label": "Lock"
+            },
+            {
+              "value": "badge",
+              "label": "Badge"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            },
+            {
+              "value": "mail",
+              "label": "Mail"
+            },
+            {
+              "value": "pin",
+              "label": "Pin"
+            },
+            {
+              "value": "chat",
+              "label": "Chat"
+            },
+            {
+              "value": "whatsapp",
+              "label": "Whatsapp"
+            },
+            {
+              "value": "instagram",
+              "label": "Instagram"
+            },
+            {
+              "value": "sparkle",
+              "label": "Sparkle"
+            },
+            {
+              "value": "ruler",
+              "label": "Ruler"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Quality checked"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Every piece inspected before dispatch"
+        }
+      ]
+    },
+    {
+      "type": "press",
+      "name": "Press logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Publication name",
+          "default": "Vogue India"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VS · Shop with confidence",
+      "blocks": [
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "badge",
+            "title": "Authentic craft",
+            "text": "Sourced directly from artisan clusters"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "shield",
+            "title": "Quality checked",
+            "text": "Every piece inspected before dispatch"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "256-bit SSL & trusted gateways"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "return",
+            "title": "7-day returns",
+            "text": "Easy pickup from your doorstep"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "cod",
+            "title": "Cash on Delivery",
+            "text": "Pay when your order arrives"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "chat",
+            "title": "Styling help",
+            "text": "Real people on WhatsApp"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

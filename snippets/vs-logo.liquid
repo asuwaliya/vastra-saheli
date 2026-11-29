@@ -1,0 +1,25 @@
+{%- doc -%}
+  Vastra Saheli wordmark: mandala emblem + shop name + tagline.
+  Used when no logo image is uploaded in Theme settings › Logo.
+
+  @param {string} [tone] - 'light' (on ivory) or 'dark' (on wine). Defaults to light.
+  @param {string} [size] - 'sm' for compact (mobile / checkout)
+{%- enddoc -%}
+{%- liquid
+  assign tone = tone | default: 'light'
+-%}
+<span class="vs-logo vs-logo--{{ tone }}{% if size == 'sm' %} vs-logo--sm{% endif %}">
+  <svg class="vs-logo__emblem" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true" focusable="false">
+    <circle cx="20" cy="20" r="19"/><circle cx="20" cy="20" r="16.5" stroke-width=".6"/>
+    {%- for i in (0..7) -%}
+      <path d="M20 15.5C17.6 12.5 17.6 8 20 4.5C22.4 8 22.4 12.5 20 15.5Z" transform="rotate({{ i | times: 45 }} 20 20)"/>
+    {%- endfor -%}
+    <circle cx="20" cy="20" r="3.2" fill="currentColor"/>
+  </svg>
+  <span class="vs-logo__text">
+    <span class="vs-logo__name">{{ shop.name }}</span>
+    {%- if settings.vs_tagline != blank and size != 'sm' -%}
+      <span class="vs-logo__tagline">{{ settings.vs_tagline }}</span>
+    {%- endif -%}
+  </span>
+</span>

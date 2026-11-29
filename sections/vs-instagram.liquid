@@ -1,0 +1,240 @@
+<section class="vs-section vs-section--{{ section.settings.background }}" style="--vs-pad-top: {{ section.settings.padding_top }}px; --vs-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="vs-wrap">
+
+    {%- liquid
+      assign ig_url = section.settings.url | default: settings.vs_instagram | default: 'https://www.instagram.com/'
+    -%}
+    {% render 'vs-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, lead: section.settings.lead %}
+    <div data-vs-ig style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 48px;">
+      <div class="vs-ig__controls">
+        {%- if section.settings.show_filter -%}
+          <div class="vs-ig__filter" role="group" aria-label="Filter posts">
+            <button type="button" data-vs-ig-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-vs-ig-filter="reel" aria-pressed="false">Reels</button>
+            <button type="button" data-vs-ig-filter="post" aria-pressed="false">Posts</button>
+          </div>
+        {%- endif -%}
+        <a class="vs-btn vs-btn--gold" href="{{ ig_url }}" target="_blank" rel="noopener">{% render 'vs-icon', name: 'instagram' %} Follow {{ section.settings.handle }}</a>
+      </div>
+      <div class="vs-rail" data-vs-rail style="--vs-arr-top: 226px;">
+        <ul class="vs-track" data-vs-track role="list" style="list-style: none; margin: 0; padding: 0;">
+          {%- for block in section.blocks -%}
+            {%- assign poster = block.settings.image | default: block.settings.video.preview_image -%}
+            <li class="vs-ig__item" data-kind="{{ block.settings.kind }}" {{ block.shopify_attributes }}>
+              <a href="{{ block.settings.link | default: ig_url }}" target="_blank" rel="noopener" style="position: absolute; inset: 0; color: inherit; text-decoration: none;" aria-label="{{ block.settings.caption | default: 'Instagram post' | escape }} (opens Instagram)">
+                {% render 'vs-media', image: poster, alt: '', sizes: '280px', class: 'vs-zoom', placeholder: 'lifestyle-2' %}
+                <span class="vs-ig__shade"></span>
+                <span class="vs-ig__kind">{% if block.settings.kind == 'reel' %}▶ Reel{% else %}Post{% endif %}</span>
+                <span class="vs-ig__foot"><span>{{ block.settings.stat }}</span><em>Shop the look</em></span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+        {% render 'vs-rail-arrows', label: 'Instagram posts' %}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VS · Instagram",
+  "tag": "div",
+  "class": "vs-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "#VastraSaheli"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Styled by You"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "lead",
+      "label": "Intro line",
+      "default": "Tag us to be featured."
+    },
+    {
+      "type": "text",
+      "id": "handle",
+      "label": "Handle",
+      "default": "@vastrasaheli"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Profile link",
+      "info": "Uses Theme settings › Vastra Saheli › Instagram if empty."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filter",
+      "label": "Show Reels / Posts filter",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "dark",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        },
+        {
+          "value": "wine",
+          "label": "Wine"
+        },
+        {
+          "value": "dark",
+          "label": "Deep wine"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Post",
+      "settings": [
+        {
+          "type": "select",
+          "id": "kind",
+          "label": "Type",
+          "default": "reel",
+          "options": [
+            {
+              "value": "reel",
+              "label": "Reel"
+            },
+            {
+              "value": "post",
+              "label": "Post"
+            }
+          ]
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Cover image",
+          "info": "Portrait 9:16."
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video (optional)",
+          "info": "Its preview frame is used when no cover image is set."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link to post or product"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Description (for screen readers)",
+          "default": "Customer wearing our festive lehenga"
+        },
+        {
+          "type": "text",
+          "id": "stat",
+          "label": "Stat line",
+          "default": "♥ 2.4k"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VS · Instagram",
+      "blocks": [
+        {
+          "type": "post",
+          "settings": {
+            "kind": "reel"
+          }
+        },
+        {
+          "type": "post",
+          "settings": {
+            "kind": "post"
+          }
+        },
+        {
+          "type": "post",
+          "settings": {
+            "kind": "reel"
+          }
+        },
+        {
+          "type": "post",
+          "settings": {
+            "kind": "post"
+          }
+        },
+        {
+          "type": "post",
+          "settings": {
+            "kind": "reel"
+          }
+        },
+        {
+          "type": "post",
+          "settings": {
+            "kind": "post"
+          }
+        },
+        {
+          "type": "post",
+          "settings": {
+            "kind": "reel"
+          }
+        },
+        {
+          "type": "post",
+          "settings": {
+            "kind": "post"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

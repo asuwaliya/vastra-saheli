@@ -1,0 +1,289 @@
+<section class="vs-section vs-section--{{ section.settings.background }}" style="--vs-pad-top: {{ section.settings.padding_top }}px; --vs-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="vs-wrap">
+
+    {% render 'vs-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, lead: section.settings.lead %}
+    <div class="vs-spot" data-vs-tabs>
+      <div class="vs-spot__stage">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign p = block.settings.product
+            assign rank = forloop.index | prepend: '0' | slice: -2, 2
+          -%}
+          <div class="vs-spot__panel" data-vs-panel="{{ block.id }}" id="spot-{{ block.id }}"{% unless forloop.first %} hidden{% endunless %}>
+            {% render 'vs-media', image: p.featured_image, alt: p.title, sizes: '(min-width: 990px) 60vw, 100vw', placeholder: 'product-apparel-2' %}
+            <div class="vs-spot__shade"></div>
+            <div class="vs-spot__top">
+              <span class="vs-spot__rank" aria-hidden="true">#{{ rank }}</span>
+              <span style="display: flex; gap: 10px; align-items: center;">
+                {%- if block.settings.sold_text != blank -%}<span class="vs-spot__sold">{{ block.settings.sold_text }}</span>{%- endif -%}
+                {%- if p.compare_at_price > p.price -%}<span class="vs-spot__off">{{ p.compare_at_price | minus: p.price | times: 100 | divided_by: p.compare_at_price | floor }}% off</span>{%- endif -%}
+              </span>
+            </div>
+            {%- for n in (1..2) -%}
+              {%- liquid
+                assign k_label = 'hotspot' | append: n | append: '_label'
+                assign k_detail = 'hotspot' | append: n | append: '_detail'
+                assign k_x = 'hotspot' | append: n | append: '_x'
+                assign k_y = 'hotspot' | append: n | append: '_y'
+              -%}
+              {%- if block.settings[k_label] != blank -%}
+                <div class="vs-hotspot" style="left: {{ block.settings[k_x] }}%; top: {{ block.settings[k_y] }}%;">
+                  <button type="button" class="vs-hotspot__btn" data-vs-hotspot aria-expanded="false" aria-controls="hs-{{ block.id }}-{{ n }}" aria-label="Detail: {{ block.settings[k_label] | escape }}">+</button>
+                  <span class="vs-hotspot__tip" id="hs-{{ block.id }}-{{ n }}" hidden>{{ block.settings[k_label] }}{% if block.settings[k_detail] != blank %}<small>{{ block.settings[k_detail] }}</small>{% endif %}</span>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+            <div class="vs-spot__info">
+              {%- if p.type != blank -%}<span class="vs-eb" style="color: var(--vs-gold-light);">{{ p.type }}</span>{%- endif -%}
+              <a class="vs-spot__title" href="{{ p.url | default: '#' }}">{{ p.title | default: 'Choose a product' }}</a>
+              <div class="vs-spot__price">
+                <strong>{{ p.price | default: 899900 | money_without_trailing_zeros }}</strong>
+                {%- if p.compare_at_price > p.price -%}<s><span class="vs-visually-hidden">Regular price</span>{{ p.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
+              </div>
+              {%- if p != blank -%}
+                {%- form 'product', p, class: 'vs-spot__form' -%}
+                  {%- if p.has_only_default_variant -%}
+                    <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
+                  {%- else -%}
+                    <fieldset>
+                      <legend>{{ p.options.first | default: 'Size' }}</legend>
+                      {%- for v in p.variants limit: 8 -%}
+                        <label class="vs-size-opt">
+                          <input type="radio" name="id" value="{{ v.id }}"{% if v.id == p.selected_or_first_available_variant.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %}>
+                          <span>{{ v.title }}</span>
+                        </label>
+                      {%- endfor -%}
+                    </fieldset>
+                  {%- endif -%}
+                  <button type="submit" class="vs-btn vs-btn--gold"{% unless p.available %} disabled{% endunless %}>{% if p.available %}Add to bag{% else %}Sold out{% endif %}</button>
+                  <a class="vs-btn vs-btn--light" href="{{ p.url }}">View details</a>
+                {%- endform -%}
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="vs-spot__list">
+        {%- for block in section.blocks -%}
+          {%- assign p = block.settings.product -%}
+          <button type="button" class="vs-spot__item" data-vs-tab="{{ block.id }}" data-vs-hover aria-controls="spot-{{ block.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}>
+            <span class="vs-spot__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            {% render 'vs-media', image: p.featured_image, alt: '', sizes: '76px', class: 'vs-spot__thumb', placeholder: 'product-apparel-3' %}
+            <span class="vs-spot__meta">
+              <b>{{ p.title | default: 'Choose a product' }}</b>
+              <span style="color: var(--vs-wine); font-weight: 500;">{{ p.price | default: 899900 | money_without_trailing_zeros }}</span>
+              {%- if block.settings.sold_text != blank -%}<span style="font-size: 13px; color: var(--vs-muted);">{{ block.settings.sold_text }}</span>{%- endif -%}
+            </span>
+          </button>
+        {%- endfor -%}
+        {%- if section.settings.button_label != blank -%}
+          <a class="vs-btn vs-btn--wine" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" style="margin-top: 24px;">{{ section.settings.button_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VS · Best sellers",
+  "tag": "div",
+  "class": "vs-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Most loved"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Best Sellers"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "lead",
+      "label": "Intro line",
+      "default": "The pieces our Sahelis keep coming back for."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop all best sellers"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "cream",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        },
+        {
+          "value": "wine",
+          "label": "Wine"
+        },
+        {
+          "value": "dark",
+          "label": "Deep wine"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "sold_text",
+          "label": "Social proof line",
+          "default": "1.2k sold this month"
+        },
+        {
+          "type": "header",
+          "content": "Detail hotspot 1"
+        },
+        {
+          "type": "text",
+          "id": "hotspot1_label",
+          "label": "Label",
+          "default": "Hand zardozi"
+        },
+        {
+          "type": "text",
+          "id": "hotspot1_detail",
+          "label": "Detail",
+          "default": "Over 40 hours of work"
+        },
+        {
+          "type": "range",
+          "id": "hotspot1_x",
+          "label": "Horizontal position",
+          "min": 5,
+          "max": 90,
+          "step": 1,
+          "unit": "%",
+          "default": 40
+        },
+        {
+          "type": "range",
+          "id": "hotspot1_y",
+          "label": "Vertical position",
+          "min": 10,
+          "max": 80,
+          "step": 1,
+          "unit": "%",
+          "default": 36
+        },
+        {
+          "type": "header",
+          "content": "Detail hotspot 2"
+        },
+        {
+          "type": "text",
+          "id": "hotspot2_label",
+          "label": "Label",
+          "default": "Pure silk dupatta"
+        },
+        {
+          "type": "text",
+          "id": "hotspot2_detail",
+          "label": "Detail"
+        },
+        {
+          "type": "range",
+          "id": "hotspot2_x",
+          "label": "Horizontal position",
+          "min": 5,
+          "max": 90,
+          "step": 1,
+          "unit": "%",
+          "default": 60
+        },
+        {
+          "type": "range",
+          "id": "hotspot2_y",
+          "label": "Vertical position",
+          "min": 10,
+          "max": 80,
+          "step": 1,
+          "unit": "%",
+          "default": 58
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VS · Best sellers",
+      "blocks": [
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

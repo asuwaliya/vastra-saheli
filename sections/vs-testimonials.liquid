@@ -1,0 +1,229 @@
+<section class="vs-section vs-section--{{ section.settings.background }}" style="--vs-pad-top: {{ section.settings.padding_top }}px; --vs-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="vs-wrap">
+
+    {% render 'vs-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, lead: section.settings.lead %}
+    {%- assign stats = section.blocks | where: 'type', 'stat' -%}
+    {%- if stats.size > 0 -%}
+      <div class="vs-statsbar">{%- for block in stats -%}<div class="vs-statsbar__item" {{ block.shopify_attributes }}><b>{{ block.settings.value }}</b><span>{{ block.settings.label }}</span></div>{%- endfor -%}</div>
+    {%- endif -%}
+    {%- assign reviews = section.blocks | where: 'type', 'review' -%}
+    <div class="vs-rail" data-vs-rail style="--vs-arr-top: 240px;">
+      <ul class="vs-track" data-vs-track role="list" tabindex="0" aria-label="Customer reviews" style="list-style: none; margin: 0; padding: 0;">
+        {%- for block in reviews -%}
+          <li {{ block.shopify_attributes }}>
+            <figure class="vs-review">
+              {%- if block.settings.image != blank -%}
+                <span style="position: relative; display: block;">{% render 'vs-media', image: block.settings.image, alt: block.settings.name, sizes: '384px' %}<span class="vs-review__verified">Verified buyer</span></span>
+              {%- endif -%}
+              <div class="vs-review__body">
+                {% render 'vs-stars', rating: block.settings.rating %}
+                <blockquote>{{ block.settings.quote }}</blockquote>
+                <figcaption><b>{{ block.settings.name }}{% if block.settings.location != blank %}, <span>{{ block.settings.location }}</span>{% endif %}</b>{%- if block.settings.product != blank -%}<span>{{ block.settings.product }}</span>{%- endif -%}</figcaption>
+              </div>
+            </figure>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {% render 'vs-rail-arrows', label: 'reviews' %}
+    </div>
+    {%- if section.settings.proofline != blank -%}<div class="vs-proofline">{{ section.settings.proofline }}</div>{%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VS · Customer love",
+  "tag": "div",
+  "class": "vs-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Customer love"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Loved by 50,000+ Sahelis"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "lead",
+      "label": "Intro line"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "proofline",
+      "label": "Proof line",
+      "default": "<b>4.8/5</b> average from 6,200+ verified reviews"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "ivory",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        },
+        {
+          "value": "wine",
+          "label": "Wine"
+        },
+        {
+          "value": "dark",
+          "label": "Deep wine"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "50k+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Happy customers"
+        }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Customer photo",
+          "info": "Only use photos customers have given permission to share."
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review",
+          "default": "The embroidery is even more beautiful in person. I got compliments all night."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Priya S."
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "label": "City",
+          "default": "Jaipur"
+        },
+        {
+          "type": "text",
+          "id": "product",
+          "label": "Product bought",
+          "default": "Wine Zardozi Lehenga"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VS · Customer love",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": {
+            "value": "50k+",
+            "label": "Happy customers"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "4.8★",
+            "label": "Average rating"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "120+",
+            "label": "Cities delivered"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "98%",
+            "label": "Would recommend"
+          }
+        },
+        {
+          "type": "review"
+        },
+        {
+          "type": "review"
+        },
+        {
+          "type": "review"
+        },
+        {
+          "type": "review"
+        },
+        {
+          "type": "review"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

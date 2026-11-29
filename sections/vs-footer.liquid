@@ -1,0 +1,144 @@
+{%- liquid
+  assign s = section.settings
+  assign socials = 'instagram,facebook,youtube,pinterest' | split: ','
+-%}
+<footer class="vs-footer">
+  <div class="vs-footer__inner">
+    <div class="vs-footer__cols">
+      <div class="vs-footer__brand">
+        <a href="{{ routes.root_url }}" aria-label="{{ shop.name }} home" style="text-decoration: none;">{% render 'vs-logo', tone: 'dark' %}</a>
+        {%- if s.about != blank -%}<p>{{ s.about }}</p>{%- endif -%}
+        <div class="vs-social">
+          {%- for name in socials -%}
+            {%- assign key = 'vs_' | append: name -%}
+            {%- if settings[key] != blank -%}<a href="{{ settings[key] }}" target="_blank" rel="noopener" aria-label="{{ name | capitalize }} (opens in a new tab)">{% render 'vs-icon', name: name %}</a>{%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- for n in (1..3) -%}
+        {%- liquid
+          assign mk = 'menu_' | append: n
+          assign hk = 'menu_' | append: n | append: '_heading'
+          assign menu = s[mk]
+        -%}
+        {%- if menu != blank and menu.links.size > 0 -%}
+          <nav class="vs-footer__col" aria-label="{{ s[hk] | default: menu.title | escape }}">
+            <h2>{{ s[hk] | default: menu.title }}</h2>
+            <ul>{%- for link in menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}</ul>
+          </nav>
+        {%- endif -%}
+      {%- endfor -%}
+      <div class="vs-footer__col vs-footer__contact">
+        <h2>{{ s.contact_heading }}</h2>
+        <div class="vs-rte">{{ s.contact }}</div>
+      </div>
+    </div>
+    <div class="vs-footer__rule"></div>
+    <div class="vs-footer__bottom">
+      <div>
+        <p style="margin: 0;">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ s.copyright }}</p>
+        {%- if s.legal_menu != blank -%}
+          <ul class="vs-footer__legal">{%- for link in s.legal_menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}</ul>
+        {%- endif -%}
+      </div>
+      {%- if s.show_payments -%}
+        <ul class="vs-footer__pay" role="list" aria-label="Payment methods" style="list-style: none; margin: 0; padding: 0;">
+          {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+{%- if settings.vs_show_whatsapp and settings.vs_whatsapp != blank -%}
+  <a class="vs-wa" href="https://wa.me/{{ settings.vs_whatsapp | remove: '+' | remove: ' ' }}?text={{ settings.vs_whatsapp_message | url_encode }}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp (opens in a new tab)">{% render 'vs-icon', name: 'whatsapp' %}</a>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "VS · Footer",
+  "tag": "div",
+  "class": "vs-shopify-section",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "about",
+      "label": "About text",
+      "default": "Royal Indian ethnic wear for the modern woman — lehengas, sarees, suits and more, handcrafted by artisans across India."
+    },
+    {
+      "type": "link_list",
+      "id": "menu_1",
+      "label": "Menu 1",
+      "default": "footer"
+    },
+    {
+      "type": "text",
+      "id": "menu_1_heading",
+      "label": "Menu 1 heading",
+      "default": "Shop"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "Menu 2"
+    },
+    {
+      "type": "text",
+      "id": "menu_2_heading",
+      "label": "Menu 2 heading",
+      "default": "Help"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_3",
+      "label": "Menu 3"
+    },
+    {
+      "type": "text",
+      "id": "menu_3_heading",
+      "label": "Menu 3 heading",
+      "default": "About"
+    },
+    {
+      "type": "text",
+      "id": "contact_heading",
+      "label": "Contact heading",
+      "default": "Get in touch"
+    },
+    {
+      "type": "richtext",
+      "id": "contact",
+      "label": "Contact details",
+      "default": "<p>WhatsApp: +91 [number]<br>Email: hello@[yourdomain]</p><p>Mon–Sat, 10am–7pm IST</p><p>[Registered address]</p>"
+    },
+    {
+      "type": "link_list",
+      "id": "legal_menu",
+      "label": "Policy links menu",
+      "info": "Privacy, Terms, Shipping, Returns, Grievance."
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Copyright text",
+      "default": "All rights reserved."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payments",
+      "label": "Show payment icons",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "VS · Footer"
+    }
+  ]
+}
+{% endschema %}

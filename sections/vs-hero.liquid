@@ -1,0 +1,146 @@
+{%- liquid
+  assign s = section.settings
+  assign heading_text = s.heading | strip_html | escape
+-%}
+<section class="vs-hero" style="--vs-hero-h: {{ s.height }}px; --vs-hero-h-mobile: {{ s.height_mobile }}px;" aria-label="{{ heading_text }}">
+  <div class="vs-hero__media">
+    {%- if s.image != blank -%}
+      <picture>
+        {%- if s.image_mobile != blank -%}
+          <source media="(max-width: 749px)" srcset="{{ s.image_mobile | image_url: width: 750 }} 750w, {{ s.image_mobile | image_url: width: 1100 }} 1100w" sizes="100vw">
+        {%- endif -%}
+        {{ s.image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 1800, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: s.image.alt }}
+      </picture>
+    {%- else -%}
+      {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+  <div class="vs-hero__shade" style="opacity: {{ s.overlay | divided_by: 100.0 }};"></div>
+  <div class="vs-hero__content">
+    {%- if s.eyebrow != blank -%}<p class="vs-eb">{{ s.eyebrow }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<{{ s.heading_tag }} class="vs-hero__title">{{ s.heading }}</{{ s.heading_tag }}>{%- endif -%}
+    {%- if s.subheading != blank -%}<p class="vs-hero__sub">{{ s.subheading }}</p>{%- endif -%}
+    <div class="vs-hero__actions">
+      {%- if s.button_label != blank -%}<a class="vs-btn vs-btn--gold" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button_label }}</a>{%- endif -%}
+      {%- if s.button2_label != blank -%}<a class="vs-btn vs-btn--light" href="{{ s.button2_link | default: routes.collections_url }}">{{ s.button2_label }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VS · Hero banner",
+  "tag": "div",
+  "class": "vs-shopify-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Landscape, at least 2400 × 1200 px. Keep the model on the right; text sits on the left."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image",
+      "info": "Portrait, about 1100 × 1500 px. Optional."
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "Text-side shading",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The Festive Edit 2026"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Draped in <em>royal</em> elegance"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading tag",
+      "default": "h1",
+      "info": "Use H1 only on the first section of the home page.",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Handcrafted lehengas, sarees and suits for every celebration."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop new arrivals"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "button2_label",
+      "label": "Second button label",
+      "default": "Explore bridal"
+    },
+    {
+      "type": "url",
+      "id": "button2_link",
+      "label": "Second button link"
+    },
+    {
+      "type": "header",
+      "content": "Size"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Desktop height",
+      "min": 480,
+      "max": 880,
+      "step": 20,
+      "unit": "px",
+      "default": 680
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "Mobile height",
+      "min": 400,
+      "max": 760,
+      "step": 20,
+      "unit": "px",
+      "default": 560
+    }
+  ],
+  "presets": [
+    {
+      "name": "VS · Hero banner"
+    }
+  ]
+}
+{% endschema %}

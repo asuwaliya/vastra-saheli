@@ -1,0 +1,35 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "t:names.footer",
+  "sections": {
+    "vs_footer": {
+      "type": "vs-footer",
+      "settings": {
+        "menu_1": "footer",
+        "menu_1_heading": "Shop",
+        "menu_2": "",
+        "menu_2_heading": "Help",
+        "menu_3": "",
+        "menu_3_heading": "About",
+        "contact_heading": "Get in touch",
+        "contact": "<p>WhatsApp: +91 [number]<br>Email: hello@[yourdomain]</p><p>Mon–Sat, 10am–7pm IST</p><p>[Registered address]</p>",
+        "legal_menu": "",
+        "copyright": "All rights reserved.",
+        "show_payments": true,
+        "about": "Royal Indian ethnic wear for the modern woman — lehengas, sarees, suits and more, handcrafted by artisans across India."
+      }
+    }
+  },
+  "order": [
+    "vs_footer"
+  ]
+}

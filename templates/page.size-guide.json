@@ -1,0 +1,130 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "vs-breadcrumbs",
+      "settings": {}
+    },
+    "hero": {
+      "type": "vs-page-hero",
+      "settings": {
+        "eyebrow": "Find your fit",
+        "heading": "Size guide",
+        "lead": "All measurements are body measurements in inches. Switch to centimetres anytime.",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "chart": {
+      "type": "vs-size-chart",
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "background": "ivory",
+        "padding_top": 64,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "size": "XS",
+            "bust": "32",
+            "waist": "26",
+            "hip": "34",
+            "shoulder": "13.5",
+            "length": "46"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "size": "S",
+            "bust": "34",
+            "waist": "28",
+            "hip": "36",
+            "shoulder": "14",
+            "length": "46"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "size": "M",
+            "bust": "36",
+            "waist": "30",
+            "hip": "38",
+            "shoulder": "14.5",
+            "length": "46"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "size": "L",
+            "bust": "38",
+            "waist": "32",
+            "hip": "40",
+            "shoulder": "15",
+            "length": "46"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "size": "XL",
+            "bust": "40",
+            "waist": "34",
+            "hip": "42",
+            "shoulder": "15.5",
+            "length": "46"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "size": "XXL",
+            "bust": "42",
+            "waist": "36",
+            "hip": "44",
+            "shoulder": "16",
+            "length": "46"
+          }
+        },
+        "row_7": {
+          "type": "row",
+          "settings": {
+            "size": "3XL",
+            "bust": "44",
+            "waist": "38",
+            "hip": "46",
+            "shoulder": "16.5",
+            "length": "46"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6",
+        "row_7"
+      ]
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "hero",
+    "chart"
+  ]
+}

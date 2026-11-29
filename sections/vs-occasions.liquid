@@ -1,0 +1,226 @@
+<section class="vs-section vs-section--{{ section.settings.background }}" style="--vs-pad-top: {{ section.settings.padding_top }}px; --vs-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="vs-wrap">
+
+    {% render 'vs-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, lead: section.settings.lead %}
+    <div data-vs-tabs style="width: 100%; display: flex; flex-direction: column; gap: 40px;">
+      <div class="vs-occ__stage">
+        {%- for block in section.blocks -%}
+          {%- assign c = block.settings.collection -%}
+          <div class="vs-occ__panel" id="occ-{{ block.id }}" data-vs-panel="{{ block.id }}" role="tabpanel" aria-labelledby="occ-tab-{{ block.id }}"{% unless forloop.first %} hidden{% endunless %}>
+            {% render 'vs-media', image: block.settings.image, alt: '', sizes: '100vw', placeholder: 'lifestyle-2' %}
+            <div class="vs-occ__shade"></div>
+            <div class="vs-occ__frame"></div>
+            <div class="vs-occ__copy">
+              <span class="vs-script" style="font-size: 40px; color: var(--vs-gold-light);">{{ block.settings.script }}</span>
+              <h3 class="vs-occ__title">{{ block.settings.title }}</h3>
+              {%- if block.settings.description != blank -%}<p class="vs-occ__desc">{{ block.settings.description }}</p>{%- endif -%}
+              <div><a class="vs-btn vs-btn--gold" href="{{ c.url | default: routes.all_products_collection_url }}">{{ block.settings.button_label }} <span class="vs-visually-hidden">{{ block.settings.title }}</span></a></div>
+            </div>
+            {%- if c != blank and c.products_count > 0 -%}
+              <ul class="vs-occ__products" role="list" style="list-style: none; margin: 0; padding: 0;">
+                {%- for product in c.products limit: 3 -%}
+                  <li><a class="vs-mini" href="{{ product.url }}">
+                    {% render 'vs-media', image: product.featured_image, alt: '', sizes: '160px' %}
+                    <span class="vs-mini__body"><b>{{ product.title }}</b><span>{{ product.price | money_without_trailing_zeros }}</span></span>
+                  </a></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="vs-occ__cards" role="tablist" aria-label="Occasions" style="--vs-occ-count: {{ section.blocks.size }};">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign c = block.settings.collection
+            assign count_text = block.settings.count_text
+            if count_text == blank and c != blank
+              assign count_text = c.products_count | append: ' styles'
+            endif
+          -%}
+          <button type="button" class="vs-occ__card" role="tab" id="occ-tab-{{ block.id }}" aria-controls="occ-{{ block.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}" data-vs-tab="{{ block.id }}" data-vs-hover {{ block.shopify_attributes }}>
+            {%- assign card_img = block.settings.card_image | default: block.settings.image -%}
+            <span class="vs-cat__frame">{% render 'vs-media', image: card_img, alt: '', sizes: '240px', placeholder: 'collection-apparel-3' %}</span>
+            <span class="vs-occ__card-title">{{ block.settings.title }}</span>
+            {%- if count_text != blank -%}<span class="vs-occ__card-count">{{ count_text }}</span>{%- endif -%}
+          </button>
+        {%- endfor -%}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VS · Shop by occasion",
+  "tag": "div",
+  "class": "vs-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Dressed for the moment"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Occasion"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "lead",
+      "label": "Intro line"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "dark",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        },
+        {
+          "value": "wine",
+          "label": "Wine"
+        },
+        {
+          "value": "dark",
+          "label": "Deep wine"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "occasion",
+      "name": "Occasion",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Wedding"
+        },
+        {
+          "type": "text",
+          "id": "script",
+          "label": "Script accent",
+          "default": "for the big day"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Heirloom lehengas and silk sarees, hand-embellished for the day you'll remember forever."
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection",
+          "info": "The first three products appear on the banner."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Shop the edit"
+        },
+        {
+          "type": "text",
+          "id": "count_text",
+          "label": "Count text",
+          "info": "Leave empty to show the number of products automatically."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Banner image",
+          "info": "Landscape, at least 2400 × 1000 px."
+        },
+        {
+          "type": "image_picker",
+          "id": "card_image",
+          "label": "Card image",
+          "info": "Portrait. Uses the banner image if empty."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VS · Shop by occasion",
+      "blocks": [
+        {
+          "type": "occasion",
+          "settings": {
+            "title": "Wedding",
+            "script": "for the big day"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "title": "Sangeet",
+            "script": "dance the night"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "title": "Mehendi",
+            "script": "sunlit & joyful"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "title": "Festive",
+            "script": "lights & celebration"
+          }
+        },
+        {
+          "type": "occasion",
+          "settings": {
+            "title": "Office",
+            "script": "polished everyday"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

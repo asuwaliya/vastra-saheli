@@ -1,0 +1,162 @@
+<div class="vs-trust">
+  <ul class="vs-trust__inner" role="list" style="list-style: none; margin: 0 auto;">
+    {%- for block in section.blocks -%}
+      <li class="vs-trust__item" {{ block.shopify_attributes }}>
+        <span class="vs-icon-ring">{% render 'vs-icon', name: block.settings.icon %}</span>
+        <span><span class="vs-trust__title">{{ block.settings.title }}</span><span class="vs-trust__text">{{ block.settings.text }}</span></span>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "VS · Trust strip",
+  "tag": "section",
+  "class": "vs-shopify-section",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "truck",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "return",
+              "label": "Return"
+            },
+            {
+              "value": "cod",
+              "label": "Cod"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "check",
+              "label": "Check"
+            },
+            {
+              "value": "needle",
+              "label": "Needle"
+            },
+            {
+              "value": "lock",
+              "label": "Lock"
+            },
+            {
+              "value": "badge",
+              "label": "Badge"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            },
+            {
+              "value": "mail",
+              "label": "Mail"
+            },
+            {
+              "value": "pin",
+              "label": "Pin"
+            },
+            {
+              "value": "chat",
+              "label": "Chat"
+            },
+            {
+              "value": "whatsapp",
+              "label": "Whatsapp"
+            },
+            {
+              "value": "instagram",
+              "label": "Instagram"
+            },
+            {
+              "value": "sparkle",
+              "label": "Sparkle"
+            },
+            {
+              "value": "ruler",
+              "label": "Ruler"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Free shipping"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "On orders above ₹1,999"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VS · Trust strip",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Free shipping",
+            "text": "On orders above ₹1,999"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "Easy returns",
+            "text": "7-day hassle-free returns"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "cod",
+            "title": "Cash on Delivery",
+            "text": "Available across India"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "Secure payments",
+            "text": "UPI, cards & net banking"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

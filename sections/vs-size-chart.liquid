@@ -1,0 +1,257 @@
+<section class="vs-section vs-section--{{ section.settings.background }}" style="--vs-pad-top: {{ section.settings.padding_top }}px; --vs-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="vs-wrap">
+
+    {% render 'vs-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, lead: section.settings.lead %}
+    <div class="vs-size" data-vs-size>
+      <div class="vs-size__bar">
+        <h2 class="vs-h2" style="font-size: 28px;">{{ section.settings.table_title }}</h2>
+        <div class="vs-size__units" role="group" aria-label="Units">
+          <button type="button" data-vs-units="in" aria-pressed="true">in</button>
+          <button type="button" data-vs-units="cm" aria-pressed="false">cm</button>
+        </div>
+      </div>
+      <div class="vs-size__table" tabindex="0" role="region" aria-label="{{ section.settings.table_title | escape }}">
+        <table>
+          <thead><tr><th scope="col">Size</th><th scope="col">Bust</th><th scope="col">Waist</th><th scope="col">Hip</th><th scope="col">Shoulder</th><th scope="col">Length</th></tr></thead>
+          <tbody>
+            {%- for block in section.blocks -%}
+              <tr {{ block.shopify_attributes }}>
+                <td>{{ block.settings.size }}</td>
+                <td data-in="{{ block.settings.bust }}">{{ block.settings.bust }}″</td>
+                <td data-in="{{ block.settings.waist }}">{{ block.settings.waist }}″</td>
+                <td data-in="{{ block.settings.hip }}">{{ block.settings.hip }}″</td>
+                <td data-in="{{ block.settings.shoulder }}">{{ block.settings.shoulder }}″</td>
+                <td data-in="{{ block.settings.length }}">{{ block.settings.length }}″</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+      <div class="vs-size__help">
+        <div class="vs-size__how"><h2 class="vs-h2" style="font-size: 28px;">How to measure</h2><div class="vs-rte">{{ section.settings.how }}</div></div>
+        <div class="vs-size__cta">
+          <span class="vs-script">Need help?</span>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6;">{{ section.settings.help_text }}</p>
+          {%- if settings.vs_whatsapp != blank -%}<div><a class="vs-btn vs-btn--gold" href="https://wa.me/{{ settings.vs_whatsapp | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">{% render 'vs-icon', name: 'whatsapp' %} Chat on WhatsApp</a></div>{%- endif -%}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VS · Size chart",
+  "tag": "div",
+  "class": "vs-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": ""
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "table_title",
+      "label": "Table title",
+      "default": "Kurtas, suits & co-ord sets"
+    },
+    {
+      "type": "richtext",
+      "id": "how",
+      "label": "How to measure",
+      "default": "<ol><li><strong>Bust:</strong> measure around the fullest part of your bust, keeping the tape level.</li><li><strong>Waist:</strong> measure around your natural waistline, the narrowest part of your torso.</li><li><strong>Hip:</strong> measure around the fullest part of your hips.</li><li><strong>Shoulder:</strong> measure from one shoulder tip to the other across your back.</li></ol>"
+    },
+    {
+      "type": "text",
+      "id": "help_text",
+      "label": "Help text",
+      "default": "Between sizes or unsure? Send us your measurements and we'll suggest the best fit."
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "ivory",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        },
+        {
+          "value": "wine",
+          "label": "Wine"
+        },
+        {
+          "value": "dark",
+          "label": "Deep wine"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Size row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "size",
+          "label": "Size",
+          "default": "M"
+        },
+        {
+          "type": "text",
+          "id": "bust",
+          "label": "Bust (inches)",
+          "default": "36"
+        },
+        {
+          "type": "text",
+          "id": "waist",
+          "label": "Waist (inches)",
+          "default": "30"
+        },
+        {
+          "type": "text",
+          "id": "hip",
+          "label": "Hip (inches)",
+          "default": "38"
+        },
+        {
+          "type": "text",
+          "id": "shoulder",
+          "label": "Shoulder (inches)",
+          "default": "14.5"
+        },
+        {
+          "type": "text",
+          "id": "length",
+          "label": "Length (inches)",
+          "default": "46"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VS · Size chart",
+      "blocks": [
+        {
+          "type": "row",
+          "settings": {
+            "size": "XS",
+            "bust": "32",
+            "waist": "26",
+            "hip": "34",
+            "shoulder": "13.5",
+            "length": "46"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "size": "S",
+            "bust": "34",
+            "waist": "28",
+            "hip": "36",
+            "shoulder": "14",
+            "length": "46"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "size": "M",
+            "bust": "36",
+            "waist": "30",
+            "hip": "38",
+            "shoulder": "14.5",
+            "length": "46"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "size": "L",
+            "bust": "38",
+            "waist": "32",
+            "hip": "40",
+            "shoulder": "15",
+            "length": "46"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "size": "XL",
+            "bust": "40",
+            "waist": "34",
+            "hip": "42",
+            "shoulder": "15.5",
+            "length": "46"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "size": "XXL",
+            "bust": "42",
+            "waist": "36",
+            "hip": "44",
+            "shoulder": "16",
+            "length": "46"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "size": "3XL",
+            "bust": "44",
+            "waist": "38",
+            "hip": "46",
+            "shoulder": "16.5",
+            "length": "46"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

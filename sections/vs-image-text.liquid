@@ -1,0 +1,279 @@
+<section class="vs-section vs-section--{{ section.settings.background }}" style="--vs-pad-top: {{ section.settings.padding_top }}px; --vs-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="vs-wrap">
+
+    <div class="vs-split{% if section.settings.reverse %} vs-split--reverse{% endif %}">
+      <div class="vs-split__media vs-split__media--{{ section.settings.frame }}">
+        {% render 'vs-media', image: section.settings.image, sizes: '(min-width: 990px) 560px, 90vw', placeholder: 'lifestyle-1' %}
+      </div>
+      <div class="vs-split__copy">
+        {%- if section.settings.eyebrow != blank -%}<p class="vs-eb">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        {%- if section.settings.script != blank -%}<span class="vs-script" style="font-size: 44px;">{{ section.settings.script }}</span>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="vs-h2">{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="vs-rte">{{ section.settings.text }}</div>{%- endif -%}
+        {%- assign ticks = section.blocks | where: 'type', 'tick' -%}
+        {%- if ticks.size > 0 -%}
+          <ul class="vs-ticks">{%- for block in ticks -%}<li {{ block.shopify_attributes }}>{% render 'vs-icon', name: 'check' %}<span>{{ block.settings.text }}</span></li>{%- endfor -%}</ul>
+        {%- endif -%}
+        {%- assign stats = section.blocks | where: 'type', 'stat' -%}
+        {%- if stats.size > 0 -%}
+          <dl class="vs-stats" style="margin: 0;">{%- for block in stats -%}<div class="vs-stat" {{ block.shopify_attributes }}><dt class="vs-visually-hidden">{{ block.settings.label }}</dt><dd style="margin: 0;"><b>{{ block.settings.value }}</b></dd><span aria-hidden="true">{{ block.settings.label }}</span></div>{%- endfor -%}</dl>
+        {%- endif -%}
+        {%- assign buttons = section.blocks | where: 'type', 'button' -%}
+        {%- if buttons.size > 0 -%}
+          <div class="vs-actions">{%- for block in buttons -%}<a class="vs-btn vs-btn--{{ block.settings.style }}" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>{%- endfor -%}</div>
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VS · Image with text",
+  "tag": "div",
+  "class": "vs-shopify-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "frame",
+      "label": "Image frame",
+      "default": "offset",
+      "options": [
+        {
+          "value": "offset",
+          "label": "Square with gold offset"
+        },
+        {
+          "value": "arch",
+          "label": "Arch"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse",
+      "label": "Image on the right",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Our craft"
+    },
+    {
+      "type": "text",
+      "id": "script",
+      "label": "Script accent"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Made by hand, made to last"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Every Vastra Saheli piece is cut, embroidered and finished by artisan families across Lucknow, Jaipur and Banaras.</p>"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "ivory",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        },
+        {
+          "value": "wine",
+          "label": "Wine"
+        },
+        {
+          "value": "dark",
+          "label": "Deep wine"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "200+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Artisans"
+        }
+      ]
+    },
+    {
+      "type": "tick",
+      "name": "Tick point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Hand-finished embroidery"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Our story"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Style",
+          "default": "wine",
+          "options": [
+            {
+              "value": "wine",
+              "label": "Wine"
+            },
+            {
+              "value": "gold",
+              "label": "Gold"
+            },
+            {
+              "value": "outline",
+              "label": "Outline"
+            },
+            {
+              "value": "light",
+              "label": "Light outline (dark backgrounds)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VS · Our craft",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": {
+            "value": "200+",
+            "label": "Artisans"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "40 hrs",
+            "label": "Per bridal piece"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "12",
+            "label": "Craft clusters"
+          }
+        },
+        {
+          "type": "button"
+        }
+      ]
+    },
+    {
+      "name": "VS · Story (arch)",
+      "settings": {
+        "frame": "arch",
+        "reverse": true,
+        "eyebrow": "The Saree Story",
+        "script": "six yards of poetry",
+        "heading": "Woven in Banaras, worn everywhere",
+        "background": "cream",
+        "text": "<p>From Katan silk to Kanjeevaram, discover drapes chosen for their weave, weight and the way they fall.</p>"
+      },
+      "blocks": [
+        {
+          "type": "tick",
+          "settings": {
+            "text": "Silk Mark certified pure silks"
+          }
+        },
+        {
+          "type": "tick",
+          "settings": {
+            "text": "Pre-draped options available"
+          }
+        },
+        {
+          "type": "tick",
+          "settings": {
+            "text": "Blouse piece included"
+          }
+        },
+        {
+          "type": "button",
+          "settings": {
+            "label": "Shop sarees"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

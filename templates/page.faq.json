@@ -1,0 +1,123 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "vs-breadcrumbs",
+      "settings": {}
+    },
+    "hero": {
+      "type": "vs-page-hero",
+      "settings": {
+        "eyebrow": "Help centre",
+        "heading": "Frequently asked questions",
+        "lead": "Quick answers about orders, delivery, returns and sizing.",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "faq": {
+      "type": "vs-faq",
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "background": "ivory",
+        "padding_top": 64,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "title": "Orders & delivery"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Orders are dispatched within 2–3 working days and usually arrive in 3–7 working days across India. Metro cities are often faster.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer Cash on Delivery?",
+            "answer": "<p>Yes, COD is available on most pin codes. A small COD fee may apply and is shown at checkout.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "How can I track my order?",
+            "answer": "<p>You'll receive an SMS, email and WhatsApp update with your tracking link as soon as your order ships. You can also use our <a href=\"/pages/track-order\">Track order</a> page.</p>"
+          }
+        },
+        "group_5": {
+          "type": "group",
+          "settings": {
+            "title": "Returns & exchanges"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>Unused items with tags intact can be returned within 7 days of delivery. See our <a href=\"/policies/refund-policy\">Return policy</a> for details.</p>"
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "When will I get my refund?",
+            "answer": "<p>Refunds are processed within 5–7 working days of the return reaching us, to your original payment method. COD orders are refunded to your bank account or as store credit.</p>"
+          }
+        },
+        "group_8": {
+          "type": "group",
+          "settings": {
+            "title": "Products & sizing"
+          }
+        },
+        "question_9": {
+          "type": "question",
+          "settings": {
+            "question": "How do I find my size?",
+            "answer": "<p>Use our <a href=\"/pages/size-guide\">Size guide</a>. If you're between sizes, choose the larger size, or message us on WhatsApp for help.</p>"
+          }
+        },
+        "question_10": {
+          "type": "question",
+          "settings": {
+            "question": "Will the colour look exactly like the photos?",
+            "answer": "<p>We photograph in natural light, but slight variation is possible due to screens and the handmade nature of dyeing and embroidery.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "group_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "group_5",
+        "question_6",
+        "question_7",
+        "group_8",
+        "question_9",
+        "question_10"
+      ]
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "hero",
+    "faq"
+  ]
+}

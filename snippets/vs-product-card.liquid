@@ -1,0 +1,49 @@
+{%- doc -%}
+  Vastra Saheli product card: arch-free 3:4 image with hover swap,
+  discount/new badge, type, title, rating and price.
+
+  @param {object} product - Shopify product
+  @param {string} [sizes] - Image sizes attribute
+{%- enddoc -%}
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
+  assign badge = ''
+  if product.compare_at_price > product.price
+    assign off = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price | floor
+    assign badge = off | append: '% off'
+  elsif product.tags contains 'new'
+    assign badge = 'New'
+  elsif product.tags contains 'bestseller'
+    assign badge = 'Bestseller'
+  endif
+  if product.available == false
+    assign badge = 'Sold out'
+  endif
+  assign rating = product.metafields.reviews.rating.value.rating
+  assign rating_count = product.metafields.reviews.rating_count.value
+-%}
+<article class="vs-card">
+  <a href="{{ product.url }}" class="vs-card__media vs-media vs-zoom" tabindex="-1" aria-hidden="true">
+    {%- if badge != '' -%}<span class="vs-card__badge">{{ badge }}</span>{%- endif -%}
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: sizes, loading: 'lazy', alt: product.featured_media.alt | default: product.title }}
+      {%- if product.media[1] and product.media[1].media_type == 'image' -%}
+        {{ product.media[1] | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: sizes, loading: 'lazy', alt: '' }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </a>
+  <div class="vs-card__body">
+    {%- if product.type != blank -%}<span class="vs-card__type">{{ product.type }}</span>{%- endif -%}
+    <a href="{{ product.url }}" class="vs-card__title">{{ product.title }}</a>
+    {%- if rating -%}{% render 'vs-stars', rating: rating, count: rating_count %}{%- endif -%}
+    <div class="vs-card__price">
+      {%- if product.price_varies -%}<strong>From {{ product.price_min | money_without_trailing_zeros }}</strong>{%- else -%}<strong>{{ product.price | money_without_trailing_zeros }}</strong>{%- endif -%}
+      {%- if product.compare_at_price > product.price -%}
+        <s><span class="vs-visually-hidden">Regular price</span>{{ product.compare_at_price | money_without_trailing_zeros }}</s>
+        <span>Save {{ product.compare_at_price | minus: product.price | money_without_trailing_zeros }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

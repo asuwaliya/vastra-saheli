@@ -1,0 +1,187 @@
+<section class="vs-section vs-section--{{ section.settings.background }}" style="--vs-pad-top: {{ section.settings.padding_top }}px; --vs-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="vs-wrap">
+
+    {% render 'vs-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, lead: section.settings.lead %}
+    <div class="vs-rail" data-vs-rail style="--vs-arr-top: 190px;">
+      <ul class="vs-track" data-vs-track role="list" style="list-style: none; margin: 0; padding: 0;">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign c = block.settings.collection
+            assign img = block.settings.image | default: c.featured_image
+            assign label = block.settings.label | default: c.title | default: 'Category'
+            assign url = c.url | default: routes.collections_url
+          -%}
+          <li {{ block.shopify_attributes }}>
+            <a class="vs-cat" href="{{ url }}">
+              <span class="vs-cat__frame">{% render 'vs-media', image: img, alt: label, sizes: '260px', class: 'vs-zoom', placeholder: 'collection-apparel-1' %}</span>
+              <span class="vs-pill vs-eb">{{ label }}</span>
+              {%- if block.settings.subtitle != blank -%}<span class="vs-cat__sub">{{ block.settings.subtitle }}</span>{%- endif -%}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {% render 'vs-rail-arrows', label: 'categories' %}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VS · Category arches",
+  "tag": "div",
+  "class": "vs-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Curated for you"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Category"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "lead",
+      "label": "Intro line"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "ivory",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        },
+        {
+          "value": "wine",
+          "label": "Wine"
+        },
+        {
+          "value": "dark",
+          "label": "Deep wine"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image override",
+          "info": "Portrait 3:4. Uses the collection image if empty."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label override"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "120+ styles"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VS · Category arches",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "label": "Lehengas"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "label": "Sarees"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "label": "3-Piece Suits"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "label": "2-Piece Suits"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "label": "Co-ord Sets"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "label": "Indo-Western"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "label": "Anarkalis"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "label": "Shararas"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

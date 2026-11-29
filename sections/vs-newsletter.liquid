@@ -1,0 +1,123 @@
+<section class="vs-section vs-section--{{ section.settings.background }}" style="--vs-pad-top: {{ section.settings.padding_top }}px; --vs-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="vs-wrap">
+
+    <div class="vs-news vs-sh" style="max-width: 820px;">
+      {% render 'vs-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, lead: section.settings.lead %}
+      {%- form 'customer', id: 'vs-news-form', class: 'vs-news__form', style: 'width: 100%;' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="vs-news__msg" role="status">{{ section.settings.success }}</p>
+        {%- else -%}
+          <div class="vs-news__row">
+            <label for="vs-news-email-{{ section.id }}"><span class="vs-visually-hidden">Email address</span>
+              <input id="vs-news-email-{{ section.id }}" type="email" name="contact[email]" required autocomplete="email" placeholder="Your email address"{% if form.errors %} aria-invalid="true" aria-describedby="vs-news-err-{{ section.id }}"{% endif %}>
+            </label>
+            <button type="submit" class="vs-btn vs-btn--gold">{{ section.settings.button_label }}</button>
+          </div>
+          {%- if form.errors -%}<p class="vs-news__msg" id="vs-news-err-{{ section.id }}" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+      <p class="vs-news__note">{{ section.settings.note }}</p>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VS · Newsletter",
+  "tag": "div",
+  "class": "vs-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Join the Saheli circle"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Be the first to know"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "lead",
+      "label": "Intro line",
+      "default": "Early access to new collections, private sales and styling notes. No spam, ever."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "success",
+      "label": "Success message",
+      "default": "Thank you for joining. Look out for our welcome note in your inbox."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "note",
+      "label": "Small print",
+      "default": "By subscribing you agree to our <a href=\"/policies/privacy-policy\">Privacy Policy</a>."
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "wine",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        },
+        {
+          "value": "wine",
+          "label": "Wine"
+        },
+        {
+          "value": "dark",
+          "label": "Deep wine"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "VS · Newsletter"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,28 @@
+<a href="{{ block.settings.link | default: '/pages/size-guide' }}" class="vs-help" style="text-decoration: none; color: var(--vs-wine); font-weight: 500;" {{ block.shopify_attributes }}>
+  {% render 'vs-icon', name: 'ruler' %}<span style="text-decoration: underline;">{{ block.settings.label }}</span>
+</a>
+
+{% schema %}
+{
+  "name": "VS · Size guide link",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Size guide"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VS · Size guide link"
+    }
+  ]
+}
+{% endschema %}

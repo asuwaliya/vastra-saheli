@@ -1,0 +1,33 @@
+{%- assign wa = settings.vs_whatsapp | remove: '+' | remove: ' ' -%}
+<div class="vs-help" {{ block.shopify_attributes }}>
+  <span class="vs-help__icon">{% render 'vs-icon', name: 'whatsapp' %}</span>
+  <span><b>{{ block.settings.title }}</b><br>
+    {%- if wa != blank -%}<a href="https://wa.me/{{ wa }}?text={{ 'Hi, I have a question about ' | append: closest.product.title | url_encode }}" target="_blank" rel="noopener" style="color: var(--vs-wine);">{{ block.settings.link_text }}</a>{%- else -%}{{ block.settings.link_text }}{%- endif -%}
+  </span>
+</div>
+
+{% schema %}
+{
+  "name": "VS · Help on WhatsApp",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Need help choosing?"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link text",
+      "default": "Chat with a stylist on WhatsApp"
+    }
+  ],
+  "presets": [
+    {
+      "name": "VS · Help on WhatsApp"
+    }
+  ]
+}
+{% endschema %}

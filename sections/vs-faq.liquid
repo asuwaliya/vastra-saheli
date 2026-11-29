@@ -1,0 +1,205 @@
+<section class="vs-section vs-section--{{ section.settings.background }}" style="--vs-pad-top: {{ section.settings.padding_top }}px; --vs-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="vs-wrap">
+
+    {% render 'vs-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, lead: section.settings.lead %}
+    <div class="vs-faq">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'group' -%}
+          <h2 class="vs-h2 vs-faq__group-title" {{ block.shopify_attributes }}>{{ block.settings.title }}</h2>
+        {%- else -%}
+          <details {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.question }}</summary>
+            <div class="vs-rte">{{ block.settings.answer }}</div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- assign qs = section.blocks | where: 'type', 'question' -%}
+    {%- if qs.size > 0 -%}
+      <script type="application/ld+json">
+        { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+          {%- for block in qs -%}
+            { "@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | json }} } }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ] }
+      </script>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VS · FAQ",
+  "tag": "div",
+  "class": "vs-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": ""
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "ivory",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        },
+        {
+          "value": "wine",
+          "label": "Wine"
+        },
+        {
+          "value": "dark",
+          "label": "Deep wine"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Group heading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Orders"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How long does delivery take?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Orders are dispatched within 2–3 working days and usually arrive in 3–7 days across India.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VS · FAQ",
+      "blocks": [
+        {
+          "type": "group",
+          "settings": {
+            "title": "Orders & delivery"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Orders are dispatched within 2–3 working days and usually arrive in 3–7 working days across India. Metro cities are often faster.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer Cash on Delivery?",
+            "answer": "<p>Yes, COD is available on most pin codes. A small COD fee may apply and is shown at checkout.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How can I track my order?",
+            "answer": "<p>You'll receive an SMS, email and WhatsApp update with your tracking link as soon as your order ships. You can also use our <a href=\"/pages/track-order\">Track order</a> page.</p>"
+          }
+        },
+        {
+          "type": "group",
+          "settings": {
+            "title": "Returns & exchanges"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>Unused items with tags intact can be returned within 7 days of delivery. See our <a href=\"/policies/refund-policy\">Return policy</a> for details.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "When will I get my refund?",
+            "answer": "<p>Refunds are processed within 5–7 working days of the return reaching us, to your original payment method. COD orders are refunded to your bank account or as store credit.</p>"
+          }
+        },
+        {
+          "type": "group",
+          "settings": {
+            "title": "Products & sizing"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "How do I find my size?",
+            "answer": "<p>Use our <a href=\"/pages/size-guide\">Size guide</a>. If you're between sizes, choose the larger size, or message us on WhatsApp for help.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Will the colour look exactly like the photos?",
+            "answer": "<p>We photograph in natural light, but slight variation is possible due to screens and the handmade nature of dyeing and embroidery.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

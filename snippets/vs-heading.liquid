@@ -1,0 +1,19 @@
+{%- doc -%}
+  Centred section heading: eyebrow, title, gold ornament and optional lead.
+
+  @param {string} [eyebrow] - Small tracked caps line
+  @param {string} [heading] - Section title
+  @param {string} [lead] - Supporting sentence (may contain HTML)
+  @param {string} [tag] - Heading tag, defaults to h2
+{%- enddoc -%}
+{%- liquid
+  assign tag = tag | default: 'h2'
+-%}
+{%- if eyebrow != blank or heading != blank or lead != blank -%}
+  <div class="vs-sh">
+    {%- if eyebrow != blank -%}<p class="vs-eb">{{ eyebrow }}</p>{%- endif -%}
+    {%- if heading != blank -%}<{{ tag }} class="vs-h2">{{ heading }}</{{ tag }}>{%- endif -%}
+    <svg class="vs-orn" viewBox="0 0 160 12" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M0 6h64M96 6h64"/><path d="M80 1l5 5-5 5-5-5z" fill="currentColor"/><circle cx="70" cy="6" r="1.5" fill="currentColor"/><circle cx="90" cy="6" r="1.5" fill="currentColor"/></svg>
+    {%- if lead != blank -%}<div class="vs-lead">{{ lead }}</div>{%- endif -%}
+  </div>
+{%- endif -%}

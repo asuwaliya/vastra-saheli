@@ -1,0 +1,53 @@
+{%- doc -%}
+  Vastra Saheli brand layer: self-hosted fonts, brand colour tokens and the
+  brand stylesheet/script. Rendered in layout/theme.liquid after Horizon's own
+  style variables so these values take priority.
+{%- enddoc -%}
+{{ 'vs-jost-400.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{{ 'vs-cormorant-500.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+<style>
+  @font-face { font-family: 'VS Cormorant'; font-weight: 500; font-style: normal; font-display: swap; src: url('{{ 'vs-cormorant-500.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'VS Cormorant'; font-weight: 600; font-style: normal; font-display: swap; src: url('{{ 'vs-cormorant-600.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'VS Cormorant'; font-weight: 500; font-style: italic; font-display: swap; src: url('{{ 'vs-cormorant-500i.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'VS Jost'; font-weight: 400; font-style: normal; font-display: swap; src: url('{{ 'vs-jost-400.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'VS Jost'; font-weight: 500; font-style: normal; font-display: swap; src: url('{{ 'vs-jost-500.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'VS Cinzel'; font-weight: 700; font-style: normal; font-display: swap; src: url('{{ 'vs-cinzel-700.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'VS Italiana'; font-weight: 400; font-style: normal; font-display: swap; src: url('{{ 'vs-italiana-400.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'VS Pinyon'; font-weight: 400; font-style: normal; font-display: swap; src: url('{{ 'vs-pinyon-400.woff2' | asset_url }}') format('woff2'); }
+
+  :root {
+    --vs-wine: {{ settings.vs_color_wine | default: '#5A1027' }};
+    --vs-wine-deep: {{ settings.vs_color_wine_deep | default: '#2B0710' }};
+    --vs-gold: {{ settings.vs_color_gold | default: '#C29A4A' }};
+    --vs-gold-dark: #8A6A2A;
+    --vs-gold-light: #E9D7A8;
+    --vs-ivory: #FBF7F0;
+    --vs-cream: #F3E9D8;
+    --vs-ink: #1E1715;
+    --vs-muted: #6E625C;
+    --vs-line: #E4D6BF;
+    --vs-sale: #B4232F;
+    --vs-success: #2F6B4F;
+
+    --vs-font-display: 'VS Cormorant', 'Cormorant Garamond', Georgia, serif;
+    --vs-font-body: 'VS Jost', 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --vs-font-wordmark: 'VS Cinzel', 'Cinzel', Georgia, serif;
+    --vs-font-overlay: 'VS Italiana', 'Italiana', Georgia, serif;
+    --vs-font-script: 'VS Pinyon', 'Pinyon Script', cursive;
+
+    {%- if settings.vs_use_brand_fonts != false %}
+    --font-heading--family: var(--vs-font-display);
+    --font-heading--weight: 500;
+    --font-heading--style: normal;
+    --font-subheading--family: var(--vs-font-body);
+    --font-subheading--weight: 500;
+    --font-body--family: var(--vs-font-body);
+    --font-body--weight: 400;
+    --font-accent--family: var(--vs-font-display);
+    --font-accent--weight: 500;
+    {%- endif %}
+    --vs-gutter: clamp(20px, 8vw, 120px);
+  }
+</style>
+{{ 'vs-theme.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'vs-theme.js' | asset_url }}" defer></script>

@@ -1,0 +1,107 @@
+<section class="vs-section vs-section--{{ section.settings.background }}" style="--vs-pad-top: {{ section.settings.padding_top }}px; --vs-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="vs-wrap">
+
+    {% render 'vs-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, lead: section.settings.lead %}
+    <form class="vs-track-form" data-vs-track-form data-base="{{ settings.vs_tracking_url | default: 'https://shiprocket.co/tracking/' }}" action="{{ settings.vs_tracking_url | default: 'https://shiprocket.co/tracking/' }}" target="_blank">
+      <label class="vs-field" for="vs-awb-{{ section.id }}">{{ section.settings.label }}
+        <input id="vs-awb-{{ section.id }}" name="awb" required autocomplete="off" placeholder="{{ section.settings.placeholder | escape }}">
+      </label>
+      <button type="submit" class="vs-btn vs-btn--wine">Track</button>
+    </form>
+    <p class="vs-lead" style="text-align: center;">Have an account? <a href="{{ routes.account_url }}" style="color: var(--vs-wine);">Sign in</a> to see all your orders.</p>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "VS · Track order",
+  "tag": "div",
+  "class": "vs-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": ""
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Track your order"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "lead",
+      "label": "Intro line",
+      "default": "Enter the AWB / tracking number from your shipping SMS or email."
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Field label",
+      "default": "Tracking number (AWB)"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Placeholder",
+      "default": "e.g. 1234567890123"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "cream",
+      "options": [
+        {
+          "value": "ivory",
+          "label": "Ivory"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        },
+        {
+          "value": "wine",
+          "label": "Wine"
+        },
+        {
+          "value": "dark",
+          "label": "Deep wine"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "VS · Track order"
+    }
+  ]
+}
+{% endschema %}
