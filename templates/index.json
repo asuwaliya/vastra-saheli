@@ -153,7 +153,7 @@
         "eyebrow": "Fresh from the atelier",
         "heading": "Just Arrived",
         "products_to_show": 8,
-        "columns": 4,
+        "columns": "4",
         "button_label": "View all",
         "background": "cream",
         "padding_top": 96,
