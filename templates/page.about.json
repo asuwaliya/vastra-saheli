@@ -118,7 +118,7 @@
           "type": "button",
           "settings": {
             "label": "Shop new arrivals",
-            "link": "shopify://collections/new-arrivals",
+            "link": "/collections/new-arrivals",
             "style": "wine"
           }
         }

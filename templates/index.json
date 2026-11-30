@@ -17,9 +17,9 @@
         "heading_tag": "h1",
         "subheading": "Handcrafted lehengas, sarees and suits for every celebration.",
         "button_label": "Shop new arrivals",
-        "button_link": "shopify://collections/new-arrivals",
+        "button_link": "/collections/new-arrivals",
         "button2_label": "Explore bridal",
-        "button2_link": "shopify://collections/bridal",
+        "button2_link": "/collections/bridal",
         "overlay": 100,
         "height": 680,
         "height_mobile": 560
@@ -82,7 +82,6 @@
         "category_1": {
           "type": "category",
           "settings": {
-            "collection": "lehengas",
             "label": "Lehengas",
             "subtitle": "Explore"
           }
@@ -90,7 +89,6 @@
         "category_2": {
           "type": "category",
           "settings": {
-            "collection": "sarees",
             "label": "Sarees",
             "subtitle": "Explore"
           }
@@ -98,7 +96,6 @@
         "category_3": {
           "type": "category",
           "settings": {
-            "collection": "3-piece-suits",
             "label": "3-Piece Suits",
             "subtitle": "Explore"
           }
@@ -106,7 +103,6 @@
         "category_4": {
           "type": "category",
           "settings": {
-            "collection": "2-piece-suits",
             "label": "2-Piece Suits",
             "subtitle": "Explore"
           }
@@ -114,7 +110,6 @@
         "category_5": {
           "type": "category",
           "settings": {
-            "collection": "co-ord-sets",
             "label": "Co-ord Sets",
             "subtitle": "Explore"
           }
@@ -122,7 +117,6 @@
         "category_6": {
           "type": "category",
           "settings": {
-            "collection": "indo-western",
             "label": "Indo-Western",
             "subtitle": "Explore"
           }
@@ -130,7 +124,6 @@
         "category_7": {
           "type": "category",
           "settings": {
-            "collection": "anarkalis",
             "label": "Anarkalis",
             "subtitle": "Explore"
           }
@@ -138,7 +131,6 @@
         "category_8": {
           "type": "category",
           "settings": {
-            "collection": "shararas",
             "label": "Shararas",
             "subtitle": "Explore"
           }
@@ -171,36 +163,31 @@
         "tab_1": {
           "type": "tab",
           "settings": {
-            "label": "All",
-            "collection": "new-arrivals"
+            "label": "All"
           }
         },
         "tab_2": {
           "type": "tab",
           "settings": {
-            "label": "Lehengas",
-            "collection": "lehengas"
+            "label": "Lehengas"
           }
         },
         "tab_3": {
           "type": "tab",
           "settings": {
-            "label": "Sarees",
-            "collection": "sarees"
+            "label": "Sarees"
           }
         },
         "tab_4": {
           "type": "tab",
           "settings": {
-            "label": "Suits",
-            "collection": "3-piece-suits"
+            "label": "Suits"
           }
         },
         "tab_5": {
           "type": "tab",
           "settings": {
-            "label": "Co-ords",
-            "collection": "co-ord-sets"
+            "label": "Co-ords"
           }
         }
       },
@@ -219,7 +206,7 @@
         "heading": "Our Best Sellers",
         "lead": "The pieces our Sahelis keep coming back for.",
         "button_label": "Shop all best sellers",
-        "button_link": "shopify://collections/best-sellers",
+        "button_link": "/collections/best-sellers",
         "background": "ivory",
         "padding_top": 96,
         "padding_bottom": 96
@@ -399,7 +386,6 @@
             "title": "Wedding",
             "script": "for the big day",
             "description": "Heirloom lehengas and silk sarees, hand-embellished for the day you'll remember forever.",
-            "collection": "wedding",
             "button_label": "Shop the edit"
           }
         },
@@ -409,7 +395,6 @@
             "title": "Sangeet",
             "script": "dance the night",
             "description": "Flared shararas and twirl-ready lehengas with mirror work that catches every light.",
-            "collection": "sangeet",
             "button_label": "Shop the edit"
           }
         },
@@ -419,7 +404,6 @@
             "title": "Mehendi",
             "script": "sunlit & joyful",
             "description": "Breezy greens and marigold yellows in airy fabrics for long afternoon celebrations.",
-            "collection": "mehendi",
             "button_label": "Shop the edit"
           }
         },
@@ -429,7 +413,6 @@
             "title": "Festive",
             "script": "lights & celebration",
             "description": "Diwali, Eid and Teej-ready suits and sarees in rich jewel tones.",
-            "collection": "festive",
             "button_label": "Shop the edit"
           }
         },
@@ -439,7 +422,6 @@
             "title": "Office",
             "script": "polished everyday",
             "description": "Elegant kurta sets and co-ords that move from desk to dinner.",
-            "collection": "office-wear",
             "button_label": "Shop the edit"
           }
         }
@@ -538,7 +520,7 @@
           "type": "button",
           "settings": {
             "label": "Shop sarees",
-            "link": "shopify://collections/sarees",
+            "link": "/collections/sarees",
             "style": "wine"
           }
         }
@@ -595,8 +577,7 @@
             "rating": 5,
             "quote": "The embroidery is even more beautiful in person. I got compliments all night at my cousin's sangeet.",
             "name": "Priya S.",
-            "location": "Jaipur",
-            "product": "Wine Zardozi Lehenga"
+            "location": "Jaipur"
           }
         },
         "review_6": {
@@ -605,8 +586,7 @@
             "rating": 5,
             "quote": "Fabric quality is superb and the fit was perfect using the size guide. Delivery was quicker than promised.",
             "name": "Ananya R.",
-            "location": "Bengaluru",
-            "product": "Rose Chanderi 3-Piece Suit"
+            "location": "Bengaluru"
           }
         },
         "review_7": {
@@ -615,8 +595,7 @@
             "rating": 5,
             "quote": "The saree drapes beautifully and the blouse piece is generous. Packaging felt truly premium.",
             "name": "Meera K.",
-            "location": "Pune",
-            "product": "Banarasi Katan Silk Saree"
+            "location": "Pune"
           }
         },
         "review_8": {
@@ -625,8 +604,7 @@
             "rating": 5,
             "quote": "Ordered COD for my mother's birthday — she loved it. Support on WhatsApp was very helpful.",
             "name": "Fatima Z.",
-            "location": "Lucknow",
-            "product": "Ivory Chikankari Anarkali"
+            "location": "Lucknow"
           }
         },
         "review_9": {
@@ -635,8 +613,7 @@
             "rating": 5,
             "quote": "My go-to for office co-ords now. Comfortable, elegant and they wash well.",
             "name": "Sneha P.",
-            "location": "Mumbai",
-            "product": "Sage Linen Co-ord Set"
+            "location": "Mumbai"
           }
         }
       },
