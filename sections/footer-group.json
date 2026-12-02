@@ -16,13 +16,13 @@
       "settings": {
         "menu_1": "footer",
         "menu_1_heading": "Shop",
-        "menu_2": "",
+        "menu_2": "help",
         "menu_2_heading": "Help",
-        "menu_3": "",
+        "menu_3": "about-menu",
         "menu_3_heading": "About",
         "contact_heading": "Get in touch",
         "contact": "<p>WhatsApp: +91 [number]<br>Email: hello@[yourdomain]</p><p>Mon–Sat, 10am–7pm IST</p><p>[Registered address]</p>",
-        "legal_menu": "",
+        "legal_menu": "legal",
         "copyright": "All rights reserved.",
         "show_payments": true,
         "about": "Royal Indian ethnic wear for the modern woman — lehengas, sarees, suits and more, handcrafted by artisans across India."
