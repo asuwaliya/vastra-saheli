@@ -482,3 +482,6 @@ h5, h6, .h5, .h6 { font-family: var(--vs-font-body); font-weight: 500; letter-sp
 
 .vs-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .vs-zoom img, .vs-occ__card, .vs-track { transition: none; scroll-behavior: auto; } }
+
+/* size-guide link icon */
+.vs-help > svg { width: 20px; height: 20px; flex: 0 0 auto; }
