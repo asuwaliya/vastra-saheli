@@ -1,0 +1,11 @@
+{%- liquid
+  assign key = block.settings.field
+  assign value = closest.product.metafields.custom[key].value
+-%}
+<div class="vs-meta rte" {{ block.shopify_attributes }}>
+  {%- if value != blank -%}<p>{{ value | newline_to_br }}</p>{%- elsif block.settings.fallback != blank -%}<p>{{ block.settings.fallback }}</p>{%- endif -%}
+</div>
+
+{% schema %}
+{"name":"VS · Product detail field","tag":null,"settings":[{"type":"select","id":"field","label":"Show","default":"fabric_care","options":[{"value":"fabric_care","label":"Fabric & care"},{"value":"whats_included","label":"What's included"}]},{"type":"text","id":"fallback","label":"Text when empty"}],"presets":[{"name":"VS · Product detail field"}]}
+{% endschema %}

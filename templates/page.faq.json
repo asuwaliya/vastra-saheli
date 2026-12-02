@@ -50,7 +50,7 @@
           "type": "question",
           "settings": {
             "question": "Do you offer Cash on Delivery?",
-            "answer": "<p>Yes, COD is available on most pin codes. A small COD fee may apply and is shown at checkout.</p>"
+            "answer": "<p>Not at the moment. We currently accept <strong>prepaid orders only</strong>, through UPI, debit or credit cards, net banking and wallets. All payments are processed securely by our payment partner.</p>"
           }
         },
         "question_4": {
@@ -70,14 +70,14 @@
           "type": "question",
           "settings": {
             "question": "What is your return policy?",
-            "answer": "<p>Unused items with tags intact can be returned within 7 days of delivery. See our <a href=\"/policies/refund-policy\">Return policy</a> for details.</p>"
+            "answer": "<p>Unused items with tags intact can be returned within 7 days of delivery. See our <a href=\"/pages/return-refund-policy\">Return &amp; Refund Policy</a> for details.</p>"
           }
         },
         "question_7": {
           "type": "question",
           "settings": {
             "question": "When will I get my refund?",
-            "answer": "<p>Refunds are processed within 5–7 working days of the return reaching us, to your original payment method. COD orders are refunded to your bank account or as store credit.</p>"
+            "answer": "<p>Refunds are processed within 5–7 working days of the return passing our quality check, to your original payment method.</p>"
           }
         },
         "group_8": {

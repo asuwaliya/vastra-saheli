@@ -241,12 +241,12 @@
               "settings": {
                 "icon_1": "truck",
                 "line_1": "Ships in 2–3 days · Delivered in 3–7 days",
-                "icon_2": "cod",
-                "line_2": "Cash on Delivery available",
+                "icon_2": "lock",
+                "line_2": "Prepaid orders only · UPI, cards & net banking",
                 "icon_3": "return",
                 "line_3": "Easy 7-day returns & exchange",
                 "icon_4": "shield",
-                "line_4": "Secure payments via Razorpay"
+                "line_4": "100% secure payments via Razorpay"
               }
             },
             "vs_help": {
@@ -258,6 +258,7 @@
             },
             "vs_accordion": {
               "type": "accordion",
+              "settings": {},
               "blocks": {
                 "r1": {
                   "type": "_accordion-row",
@@ -285,16 +286,16 @@
                     "open_by_default": false
                   },
                   "blocks": {
-                    "text-1": {
-                      "type": "text",
+                    "meta": {
+                      "type": "vs-product-meta",
                       "settings": {
-                        "text": "<p>{{ closest.product.metafields.custom.fabric_care }}</p>",
-                        "width": "100%"
+                        "field": "fabric_care",
+                        "fallback": "Details coming soon."
                       }
                     }
                   },
                   "block_order": [
-                    "text-1"
+                    "meta"
                   ]
                 },
                 "r3": {
@@ -304,16 +305,16 @@
                     "open_by_default": false
                   },
                   "blocks": {
-                    "text-1": {
-                      "type": "text",
+                    "meta": {
+                      "type": "vs-product-meta",
                       "settings": {
-                        "text": "<p>{{ closest.product.metafields.custom.whats_included }}</p>",
-                        "width": "100%"
+                        "field": "whats_included",
+                        "fallback": ""
                       }
                     }
                   },
                   "block_order": [
-                    "text-1"
+                    "meta"
                   ]
                 },
                 "r4": {
@@ -326,7 +327,7 @@
                     "text-1": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>Free shipping on orders above ₹1,999. Dispatched in 2–3 working days. Easy 7-day returns on unused items with tags. <a href=\"/policies/refund-policy\">Read the full policy</a>.</p>",
+                        "text": "<p>Free shipping on orders above ₹1,999. Prepaid orders only. Dispatched in 2–3 working days. Easy 7-day returns on unused items with tags. <a href=\"/pages/return-refund-policy\">Read the full policy</a>.</p>",
                         "width": "100%"
                       }
                     }
@@ -535,17 +536,17 @@
         "t2": {
           "type": "item",
           "settings": {
-            "icon": "cod",
-            "title": "Cash on Delivery",
-            "text": "Available across India"
+            "icon": "badge",
+            "title": "Handcrafted quality",
+            "text": "Checked before dispatch"
           }
         },
         "t3": {
           "type": "item",
           "settings": {
             "icon": "shield",
-            "title": "Secure payments",
-            "text": "UPI, cards & net banking"
+            "title": "100% secure payments",
+            "text": "Prepaid via UPI, cards & net banking"
           }
         }
       },
@@ -554,13 +555,149 @@
         "t1",
         "t2",
         "t3"
-      ]
+      ],
+      "settings": {}
+    },
+    "reviews": {
+      "type": "vs-product-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "name": "Priya S.",
+            "city": "Jaipur",
+            "date": "November 2026",
+            "rating": 5,
+            "title": "Stunning in person",
+            "text": "The fabric and embroidery look even richer in person. The fit was spot on with the size guide.",
+            "image": "shopify://shop_images/demo-p18716785.jpg",
+            "verified": true
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "name": "Ananya R.",
+            "city": "Bengaluru",
+            "date": "November 2026",
+            "rating": 5,
+            "title": "Worth every rupee",
+            "text": "Packaging felt truly premium and delivery was quicker than promised. Got so many compliments at the sangeet.",
+            "image": "shopify://shop_images/demo-p10336597.jpg",
+            "verified": true
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "name": "Meera K.",
+            "city": "Pune",
+            "date": "November 2026",
+            "rating": 5,
+            "title": "Perfect for festive",
+            "text": "Colour is exactly like the photos and the dupatta drapes beautifully. Will order again for Diwali.",
+            "image": "shopify://shop_images/demo-p10336676.jpg",
+            "verified": true
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ],
+      "settings": {
+        "eyebrow": "Customer love",
+        "heading": "What our Sahelis say",
+        "background": "cream",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "instagram": {
+      "type": "vs-instagram",
+      "blocks": {
+        "post_1": {
+          "type": "post",
+          "settings": {
+            "kind": "reel",
+            "image": "shopify://shop_images/demo-p18716783.jpg",
+            "caption": "Vastra Saheli look on Instagram",
+            "stat": ""
+          }
+        },
+        "post_2": {
+          "type": "post",
+          "settings": {
+            "kind": "post",
+            "image": "shopify://shop_images/demo-p10336674.jpg",
+            "caption": "Vastra Saheli look on Instagram",
+            "stat": ""
+          }
+        },
+        "post_3": {
+          "type": "post",
+          "settings": {
+            "kind": "reel",
+            "image": "shopify://shop_images/vs-insta-1.jpg",
+            "caption": "Vastra Saheli look on Instagram",
+            "stat": ""
+          }
+        },
+        "post_4": {
+          "type": "post",
+          "settings": {
+            "kind": "post",
+            "image": "shopify://shop_images/demo-p18716784.jpg",
+            "caption": "Vastra Saheli look on Instagram",
+            "stat": ""
+          }
+        },
+        "post_5": {
+          "type": "post",
+          "settings": {
+            "kind": "reel",
+            "image": "shopify://shop_images/demo-p18682274.jpg",
+            "caption": "Vastra Saheli look on Instagram",
+            "stat": ""
+          }
+        },
+        "post_6": {
+          "type": "post",
+          "settings": {
+            "kind": "post",
+            "image": "shopify://shop_images/demo-p36497433.jpg",
+            "caption": "Vastra Saheli look on Instagram",
+            "stat": ""
+          }
+        }
+      },
+      "block_order": [
+        "post_1",
+        "post_2",
+        "post_3",
+        "post_4",
+        "post_5",
+        "post_6"
+      ],
+      "settings": {
+        "eyebrow": "#VastraSaheli",
+        "heading": "See it styled on Instagram",
+        "lead": "Reels and looks from our Sahelis.",
+        "handle": "@vastrasaheli",
+        "show_filter": false,
+        "background": "dark",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
     }
   },
   "order": [
     "breadcrumbs",
     "main",
+    "reviews",
     "product_recommendations_qggXJq",
+    "instagram",
     "trust"
   ]
 }
