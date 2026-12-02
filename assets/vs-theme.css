@@ -487,16 +487,16 @@ h5, h6, .h5, .h6 { font-family: var(--vs-font-body); font-weight: 500; letter-sp
 .vs-help > svg { width: 20px; height: 20px; flex: 0 0 auto; }
 
 /* Size must be chosen before buying */
-.vs-size-unpicked .variant-option--buttons .variant-option__button-label:has(input:checked) {
+html:not(.vs-size-picked) .vs-size-guard .variant-option--buttons .variant-option__button-label:has(input:checked) {
   background: transparent !important; color: inherit !important; border-color: var(--vs-line) !important;
   --color-selected-variant-background: transparent; --color-selected-variant-text: inherit;
 }
-.vs-size-unpicked .variant-option--buttons .variant-option__button-label:has(input:checked) * { color: var(--vs-ink) !important; }
-.vs-size-unpicked .add-to-cart-button,
-.vs-size-unpicked shopify-accelerated-checkout,
-.vs-size-unpicked .shopify-payment-button { opacity: .55; }
-.vs-size-unpicked shopify-accelerated-checkout,
-.vs-size-unpicked .shopify-payment-button { pointer-events: none; }
+html:not(.vs-size-picked) .vs-size-guard .variant-option--buttons .variant-option__button-label:has(input:checked) * { color: var(--vs-ink) !important; }
+html:not(.vs-size-picked) .vs-size-guard .add-to-cart-button,
+html:not(.vs-size-picked) .vs-size-guard shopify-accelerated-checkout,
+html:not(.vs-size-picked) .vs-size-guard .shopify-payment-button { opacity: .55; }
+html:not(.vs-size-picked) .vs-size-guard shopify-accelerated-checkout,
+html:not(.vs-size-picked) .vs-size-guard .shopify-payment-button { pointer-events: none; }
 .vs-size-msg { margin: 10px 0 0; color: var(--vs-sale); font-size: 14px; font-weight: 500; font-family: var(--vs-font-body); }
 .vs-size-error .variant-option__button-label { border-color: var(--vs-sale) !important; }
 .vs-size-error { animation: vs-shake .35s; }

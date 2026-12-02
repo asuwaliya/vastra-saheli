@@ -105,82 +105,6 @@
   });
 })();
 
-/* Require a size choice before Add to cart / Buy it now on the product page.
-   Horizon preselects the first variant; we keep that internally but show no
-   size as chosen until the shopper clicks one. */
-(function () {
-  'use strict';
-  var SIZE_RE = /size/i;
-
-  function sizeFieldsets(root) {
-    return Array.prototype.filter.call(root.querySelectorAll('fieldset.variant-option'), function (fs) {
-      var legend = fs.querySelector('legend');
-      return legend && SIZE_RE.test(legend.textContent) && fs.querySelectorAll('input[type="radio"]').length > 1;
-    });
-  }
-
-  function guardRoot(el) {
-    return el && el.closest ? el.closest('.vs-size-guard') : null;
-  }
-
-  function message(root, show) {
-    var fs = sizeFieldsets(root)[0];
-    if (!fs) return;
-    var msg = fs.querySelector('.vs-size-msg');
-    if (!msg) {
-      msg = document.createElement('p');
-      msg.className = 'vs-size-msg';
-      msg.setAttribute('role', 'alert');
-      msg.textContent = 'Please select a size';
-      fs.appendChild(msg);
-    }
-    msg.hidden = !show;
-    fs.classList.toggle('vs-size-error', show);
-    if (show) fs.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-
-  function init() {
-    if (/[?&]variant=/.test(location.search)) return;
-    var pickers = document.querySelectorAll('variant-picker');
-    pickers.forEach(function (picker) {
-      if (!sizeFieldsets(picker).length) return;
-      var section = picker.closest('.shopify-section') || picker.parentElement;
-      if (!section || section.dataset.vsSizePicked === 'true') return;
-      section.classList.add('vs-size-guard', 'vs-size-unpicked');
-    });
-  }
-
-  document.addEventListener('change', function (e) {
-    var root = guardRoot(e.target);
-    if (!root || e.target.type !== 'radio') return;
-    var fs = e.target.closest('fieldset');
-    if (fs && sizeFieldsets(root).indexOf(fs) !== -1) {
-      root.classList.remove('vs-size-unpicked');
-      root.dataset.vsSizePicked = 'true';
-      message(root, false);
-    }
-  }, true);
-
-  function block(e) {
-    var root = guardRoot(e.target);
-    if (!root || !root.classList.contains('vs-size-unpicked')) return;
-    var t = e.target;
-    var isBuy = t.closest && (t.closest('[name="add"]') || t.closest('.add-to-cart-button') ||
-      t.closest('shopify-accelerated-checkout') || t.closest('.shopify-payment-button') ||
-      t.closest('[data-vs-buy-guard]') || (e.type === 'submit' && t.matches && t.matches('form[data-type="add-to-cart-form"]')));
-    if (!isBuy) return;
-    e.preventDefault();
-    e.stopPropagation();
-    e.stopImmediatePropagation();
-    message(root, true);
-  }
-  document.addEventListener('click', block, true);
-  document.addEventListener('submit', block, true);
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-  document.addEventListener('shopify:section:load', init);
-})();
 
 
 /* Hero slider */
@@ -242,3 +166,77 @@
   document.addEventListener('shopify:section:load', init);
 })();
 
+
+/* Require a size choice before Add to cart / Buy it now on the product page.
+   Horizon preselects the first variant internally; we show no size as chosen
+   until the shopper clicks one. State lives on <html> so it survives
+   Horizon re-rendering the product section after a variant change. */
+(function () {
+  'use strict';
+  var html = document.documentElement;
+  var SIZE_RE = /size/i;
+  function isSizeFieldset(fs) {
+    if (!fs || fs.tagName !== 'FIELDSET') return false;
+    var legend = fs.querySelector('legend');
+    return !!legend && SIZE_RE.test(legend.textContent) && fs.querySelectorAll('input[type="radio"]').length > 1;
+  }
+  function sizeFieldset(root) {
+    var all = root.querySelectorAll('fieldset.variant-option');
+    for (var k = 0; k < all.length; k++) if (isSizeFieldset(all[k])) return all[k];
+    return null;
+  }
+  function message(root, show) {
+    var fs = sizeFieldset(root);
+    if (!fs) return;
+    var msg = fs.querySelector('.vs-size-msg');
+    if (!msg && show) {
+      msg = document.createElement('p');
+      msg.className = 'vs-size-msg';
+      msg.setAttribute('role', 'alert');
+      msg.textContent = 'Please select a size';
+      fs.appendChild(msg);
+    }
+    if (msg) msg.hidden = !show;
+    fs.classList.toggle('vs-size-error', show);
+    if (show) {
+      var r = fs.getBoundingClientRect();
+      if (r.top < 80 || r.bottom > window.innerHeight) fs.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+  function init() {
+    if (/[?&]variant=/.test(location.search)) html.classList.add('vs-size-picked');
+    document.querySelectorAll('variant-picker').forEach(function (picker) {
+      if (!sizeFieldset(picker)) return;
+      var section = picker.closest('.shopify-section') || picker.parentElement;
+      if (section) section.classList.add('vs-size-guard');
+    });
+  }
+  function pick(e) {
+    var fs = e.target.closest && e.target.closest('fieldset');
+    if (!isSizeFieldset(fs) || !fs.closest('.vs-size-guard')) return;
+    if (!e.target.closest('label, input')) return;
+    html.classList.add('vs-size-picked');
+    message(fs.closest('.vs-size-guard'), false);
+  }
+  document.addEventListener('click', pick, true);
+  document.addEventListener('change', pick, true);
+  function block(e) {
+    if (html.classList.contains('vs-size-picked')) return;
+    var root = e.target.closest && e.target.closest('.vs-size-guard');
+    if (!root) return;
+    var t = e.target;
+    var isBuy = t.closest('[name="add"]') || t.closest('.add-to-cart-button') || t.closest('shopify-accelerated-checkout') ||
+      t.closest('.shopify-payment-button') || t.closest('[data-vs-buy-guard]') ||
+      (e.type === 'submit' && t.matches && t.matches('form[data-type="add-to-cart-form"]'));
+    if (!isBuy) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    message(root, true);
+  }
+  document.addEventListener('click', block, true);
+  document.addEventListener('submit', block, true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  document.addEventListener('shopify:section:load', init);
+  new MutationObserver(function () { if (!document.querySelector('.vs-size-guard')) init(); }).observe(document.body || html, { childList: true, subtree: true });
+})();
