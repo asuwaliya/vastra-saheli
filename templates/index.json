@@ -10,22 +10,62 @@
 {
   "sections": {
     "hero": {
-      "type": "vs-hero",
+      "type": "vs-hero-slider",
       "settings": {
-        "eyebrow": "The Festive Edit 2026",
-        "heading": "Draped in <em>royal</em> elegance",
-        "heading_tag": "h1",
-        "subheading": "Handcrafted lehengas, sarees and suits for every celebration.",
-        "button_label": "Shop new arrivals",
-        "button_link": "shopify://collections/new-arrivals",
-        "button2_label": "Explore bridal",
-        "button2_link": "shopify://collections/bridal",
-        "overlay": 100,
-        "height": 680,
-        "height_mobile": 560,
-        "image": "shopify://shop_images/vs-hero-sharara-sage.jpg",
-        "image_mobile": "shopify://shop_images/vs-hero-mobile-sharara-sage.jpg"
-      }
+        "autoplay_seconds": 6,
+        "first_h1": true,
+        "height": 620,
+        "height_mobile": 560
+      },
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/vs-hero-sharara-sage.jpg",
+            "image_mobile": "shopify://shop_images/vs-hero-mobile-sharara-sage.jpg",
+            "link": "shopify://collections/new-arrivals",
+            "eyebrow": "The Festive Edit 2026",
+            "heading": "Draped in <em>royal</em> elegance",
+            "subheading": "Handcrafted lehengas, sarees and suits for every celebration.",
+            "button_label": "Shop new arrivals",
+            "overlay": 100,
+            "focal": ""
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/demo-p36497433.jpg",
+            "image_mobile": "shopify://shop_images/demo-p10336676.jpg",
+            "link": "shopify://collections/sarees",
+            "eyebrow": "Six yards of grace",
+            "heading": "Sarees for every celebration",
+            "subheading": "Silk, tissue and festive drapes with blouse pieces.",
+            "button_label": "Shop sarees",
+            "overlay": 90,
+            "focal": "transform: scaleX(-1);"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/demo-p36497434.jpg",
+            "image_mobile": "shopify://shop_images/demo-p18682272.jpg",
+            "link": "shopify://collections/wedding",
+            "eyebrow": "Shaadi season",
+            "heading": "The Wedding Edit",
+            "subheading": "Lehengas and sarees for every function, from mehendi to reception.",
+            "button_label": "Shop the edit",
+            "overlay": 90,
+            "focal": "transform: scaleX(-1);"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ]
     },
     "trust": {
       "type": "vs-trust-strip",
@@ -87,7 +127,7 @@
             "label": "Lehengas",
             "collection": "lehengas",
             "image": "shopify://shop_images/demo-p18682269.jpg",
-            "subtitle": "Shop now"
+            "subtitle": ""
           }
         },
         "category_2": {
@@ -96,7 +136,7 @@
             "label": "Sarees",
             "collection": "sarees",
             "image": "shopify://shop_images/demo-p10336676.jpg",
-            "subtitle": "Shop now"
+            "subtitle": ""
           }
         },
         "category_3": {
@@ -105,7 +145,7 @@
             "label": "Anarkalis",
             "collection": "anarkalis",
             "image": "shopify://shop_images/demo-p10336597.jpg",
-            "subtitle": "Shop now"
+            "subtitle": ""
           }
         },
         "category_4": {
@@ -114,7 +154,7 @@
             "label": "Shararas",
             "collection": "shararas",
             "image": "shopify://shop_images/vs-sharara-sage-front.jpg",
-            "subtitle": "Shop now"
+            "subtitle": ""
           }
         },
         "category_5": {
@@ -123,7 +163,7 @@
             "label": "3-Piece Suits",
             "collection": "3-piece-suits",
             "image": "shopify://shop_images/demo-p10336623.jpg",
-            "subtitle": "Shop now"
+            "subtitle": ""
           }
         },
         "category_6": {
@@ -132,7 +172,7 @@
             "label": "Bridal",
             "collection": "bridal",
             "image": "shopify://shop_images/demo-p18682272.jpg",
-            "subtitle": "Shop now"
+            "subtitle": ""
           }
         },
         "category_7": {
@@ -141,7 +181,7 @@
             "label": "Mehendi Edit",
             "collection": "mehendi",
             "image": "shopify://shop_images/demo-p18716785.jpg",
-            "subtitle": "Shop now"
+            "subtitle": ""
           }
         },
         "category_8": {
@@ -150,7 +190,7 @@
             "label": "Festive Edit",
             "collection": "festive",
             "image": "shopify://shop_images/demo-p18716782.jpg",
-            "subtitle": "Shop now"
+            "subtitle": ""
           }
         }
       },
@@ -878,6 +918,34 @@
         "padding_top": 80,
         "padding_bottom": 80
       }
+    },
+    "offer": {
+      "type": "vs-promo-strip",
+      "settings": {
+        "button_label": "Shop now",
+        "link": "shopify://collections/new-arrivals",
+        "background": "wine"
+      },
+      "blocks": {
+        "o1": {
+          "type": "offer",
+          "settings": {
+            "icon": "return",
+            "text": "Easy 7-day returns &amp; size exchange"
+          }
+        },
+        "o2": {
+          "type": "offer",
+          "settings": {
+            "icon": "truck",
+            "text": "Free shipping on orders above ₹1,999"
+          }
+        }
+      },
+      "block_order": [
+        "o1",
+        "o2"
+      ]
     }
   },
   "order": [
@@ -887,6 +955,7 @@
     "just_arrived",
     "best_sellers",
     "budget",
+    "offer",
     "occasions",
     "craft",
     "saree_story",

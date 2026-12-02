@@ -527,3 +527,47 @@ h5, h6, .h5, .h6 { font-family: var(--vs-font-body); font-weight: 500; letter-sp
 .vs-rev p { margin: 0; font-size: 15px; line-height: 1.6; color: #4E4440; }
 .vs-rev__verified { color: var(--vs-success); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
 
+
+/* Hero slider */
+.vs-slider { position: relative; overflow: hidden; background: var(--vs-wine-deep); height: var(--vs-hero-h, 620px); }
+.vs-slider__track, .vs-slide { position: absolute; inset: 0; }
+.vs-slide { opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility 0s .8s; }
+.vs-slide.is-active { opacity: 1; visibility: visible; transition: opacity .8s ease; }
+.vs-slide .vs-hero__media { position: absolute; inset: 0; }
+.vs-slide .vs-hero__media img, .vs-slide .vs-hero__media svg { width: 100%; height: 100%; object-fit: cover; }
+.vs-slide__link { position: absolute; inset: 0; z-index: 2; }
+.vs-slide .vs-hero__content { position: relative; z-index: 1; pointer-events: none; }
+.vs-slide .vs-hero__shade { position: absolute; inset: 0; }
+.vs-slider__arr { top: 50%; transform: translateY(-50%); z-index: 3; }
+.vs-slider .vs-arr--prev { left: 24px; }
+.vs-slider .vs-arr--next { right: 24px; }
+.vs-slider__dots { position: absolute; z-index: 3; left: 0; right: 0; bottom: 22px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+.vs-slider__dot { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
+.vs-slider__dot::before { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 1px solid var(--vs-ivory); background: transparent; }
+.vs-slider__dot[aria-current='true']::before { background: var(--vs-gold); border-color: var(--vs-gold); width: 28px; border-radius: 6px; margin-left: -14px; }
+.vs-slider__pause { width: 32px; height: 32px; border: 1px solid rgba(251,247,240,.6); border-radius: 50%; background: rgba(43,7,16,.45); color: var(--vs-ivory); font-size: 10px; cursor: pointer; margin-left: 8px; }
+.vs-slider button:focus-visible { outline: 2px solid var(--vs-gold); outline-offset: 2px; }
+@media (max-width: 749px) { .vs-slider { height: var(--vs-hero-h-mobile, 560px); } }
+@media (max-width: 989px) { .vs-slider .vs-arr { display: none; } }
+
+/* Offer strip */
+.vs-promo { font-family: var(--vs-font-body); }
+.vs-promo.vs-section--wine { background: var(--vs-wine); color: var(--vs-ivory); }
+.vs-promo.vs-section--dark { background: var(--vs-wine-deep); color: var(--vs-ivory); }
+.vs-promo.vs-section--cream { background: var(--vs-cream); color: var(--vs-ink); }
+.vs-promo__inner { max-width: 1440px; margin: 0 auto; padding: 22px var(--vs-gutter); box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 40px; }
+.vs-promo__item { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 15px; letter-spacing: .02em; }
+.vs-promo__item svg { width: 22px; height: 22px; color: var(--vs-gold); flex: 0 0 auto; }
+.vs-promo .vs-btn { min-height: 44px; }
+
+/* Product card quick add */
+.vs-card__add { margin: 6px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.vs-card__sizes { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.vs-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.vs-chip span { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 36px; padding: 0 8px; box-sizing: border-box; border: 1px solid var(--vs-line); background: #fff; font-size: 12px; font-weight: 500; cursor: pointer; color: var(--vs-ink); }
+.vs-chip input:checked + span { background: var(--vs-wine); border-color: var(--vs-wine); color: var(--vs-ivory); }
+.vs-chip input:focus-visible + span { outline: 2px solid var(--vs-gold); outline-offset: 2px; }
+.vs-chip input:disabled + span { opacity: .4; text-decoration: line-through; cursor: not-allowed; }
+.vs-card__btn { width: 100%; min-height: 44px; padding: 0 12px; }
+.vs-card__soldout { font-size: 13px; color: var(--vs-muted); }
+

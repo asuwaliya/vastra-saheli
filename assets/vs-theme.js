@@ -182,3 +182,63 @@
   document.addEventListener('shopify:section:load', init);
 })();
 
+
+/* Hero slider */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setup(root) {
+    if (root.dataset.vsReady) return;
+    root.dataset.vsReady = '1';
+    var slides = root.querySelectorAll('[data-vs-slide]');
+    var dots = root.querySelectorAll('[data-vs-slide-to]');
+    var pauseBtn = root.querySelector('[data-vs-slide-pause]');
+    var i = 0, timer = null, paused = reduce;
+    var secs = parseInt(root.getAttribute('data-autoplay'), 10) || 0;
+    function go(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) {
+        var on = k === i;
+        s.classList.toggle('is-active', on);
+        if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+        var a = s.querySelector('.vs-slide__link');
+        if (a) a.tabIndex = on ? 0 : -1;
+        var img = s.querySelector('img[loading="lazy"]');
+        if (on && img) img.loading = 'eager';
+      });
+      dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    }
+    function play() { stop(); if (!paused && secs > 0 && slides.length > 1) timer = setInterval(function () { go(i + 1); }, secs * 1000); }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    root.addEventListener('click', function (e) {
+      var t = e.target.closest('button');
+      if (!t) return;
+      if (t.hasAttribute('data-vs-slide-prev')) go(i - 1);
+      else if (t.hasAttribute('data-vs-slide-next')) go(i + 1);
+      else if (t.hasAttribute('data-vs-slide-to')) go(parseInt(t.getAttribute('data-vs-slide-to'), 10));
+      else if (t.hasAttribute('data-vs-slide-pause')) {
+        paused = !paused;
+        t.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+        t.textContent = paused ? '▶' : '❚❚';
+      }
+      play();
+    });
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', play);
+    root.addEventListener('focusin', stop);
+    var x0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); play(); }
+      x0 = null;
+    });
+    if (reduce && pauseBtn) { pauseBtn.textContent = '▶'; pauseBtn.setAttribute('aria-label', 'Play slideshow'); }
+    play();
+  }
+  function init() { document.querySelectorAll('[data-vs-slider]').forEach(setup); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  document.addEventListener('shopify:section:load', init);
+})();
+

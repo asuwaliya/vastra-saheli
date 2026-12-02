@@ -1,0 +1,57 @@
+{%- liquid
+  assign s = section.settings
+-%}
+<section class="vs-slider" data-vs-slider data-autoplay="{{ s.autoplay_seconds }}" aria-roledescription="carousel" aria-label="Featured collections" style="--vs-hero-h: {{ s.height }}px; --vs-hero-h-mobile: {{ s.height_mobile }}px;">
+  <div class="vs-slider__track">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign b = block.settings
+        if forloop.first
+          assign img_loading = 'eager'
+          assign img_priority = 'high'
+        else
+          assign img_loading = 'lazy'
+          assign img_priority = 'auto'
+        endif
+      -%}
+      <div class="vs-slide{% if forloop.first %} is-active{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ section.blocks.size }}" data-vs-slide{% unless forloop.first %} aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
+        <a class="vs-slide__link" href="{{ b.link | default: routes.all_products_collection_url }}"{% unless forloop.first %} tabindex="-1"{% endunless %} aria-label="{{ b.heading | strip_html | default: b.button_label | escape }}"></a>
+        <div class="vs-hero__media">
+          {%- if b.image != blank -%}
+            <picture>
+              {%- if b.image_mobile != blank -%}<source media="(max-width: 749px)" srcset="{{ b.image_mobile | image_url: width: 750 }} 750w, {{ b.image_mobile | image_url: width: 1100 }} 1100w" sizes="100vw">{%- endif -%}
+              {{ b.image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 1800, 2400', sizes: '100vw', loading: img_loading, fetchpriority: img_priority, alt: b.image.alt, class: 'vs-slide__img', style: b.focal }}
+            </picture>
+          {%- else -%}
+            {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+        {%- if b.heading != blank or b.subheading != blank or b.button_label != blank -%}
+          <div class="vs-hero__shade" style="opacity: {{ b.overlay | divided_by: 100.0 }};"></div>
+          <div class="vs-hero__content">
+            {%- if b.eyebrow != blank -%}<p class="vs-eb">{{ b.eyebrow }}</p>{%- endif -%}
+            {%- if b.heading != blank -%}
+              {%- if forloop.first and s.first_h1 -%}<h1 class="vs-hero__title">{{ b.heading }}</h1>{%- else -%}<h2 class="vs-hero__title">{{ b.heading }}</h2>{%- endif -%}
+            {%- endif -%}
+            {%- if b.subheading != blank -%}<p class="vs-hero__sub">{{ b.subheading }}</p>{%- endif -%}
+            {%- if b.button_label != blank -%}<div class="vs-hero__actions"><span class="vs-btn vs-btn--gold">{{ b.button_label }}</span></div>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+  {%- if section.blocks.size > 1 -%}
+    <button type="button" class="vs-arr vs-arr--prev vs-slider__arr" data-vs-slide-prev aria-label="Previous slide">{% render 'vs-icon', name: 'arrow-left' %}</button>
+    <button type="button" class="vs-arr vs-arr--next vs-slider__arr" data-vs-slide-next aria-label="Next slide">{% render 'vs-icon', name: 'arrow-right' %}</button>
+    <div class="vs-slider__dots">
+      {%- for block in section.blocks -%}
+        <button type="button" class="vs-slider__dot" data-vs-slide-to="{{ forloop.index0 }}" aria-label="Show slide {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+      {%- endfor -%}
+      <button type="button" class="vs-slider__pause" data-vs-slide-pause aria-label="Pause slideshow">❚❚</button>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{"name":"VS · Hero slider","tag":"div","class":"vs-shopify-section","max_blocks":5,"settings":[{"type":"range","id":"autoplay_seconds","label":"Change slide every","min":0,"max":10,"step":1,"unit":"s","default":6,"info":"0 turns autoplay off."},{"type":"checkbox","id":"first_h1","label":"First slide heading is the page H1","default":true},{"type":"range","id":"height","label":"Desktop height","min":440,"max":800,"step":20,"unit":"px","default":620},{"type":"range","id":"height_mobile","label":"Mobile height","min":400,"max":760,"step":20,"unit":"px","default":560}],"blocks":[{"type":"slide","name":"Slide","settings":[{"type":"image_picker","id":"image","label":"Image","info":"Landscape 2400 × 1100 px."},{"type":"image_picker","id":"image_mobile","label":"Mobile image","info":"Portrait 1100 × 1500 px. Optional."},{"type":"url","id":"link","label":"Link (whole banner)"},{"type":"text","id":"eyebrow","label":"Eyebrow"},{"type":"inline_richtext","id":"heading","label":"Heading","info":"Leave empty for an image-only banner."},{"type":"text","id":"subheading","label":"Subheading"},{"type":"text","id":"button_label","label":"Button label"},{"type":"range","id":"overlay","label":"Text-side shading","min":0,"max":100,"step":5,"unit":"%","default":100},{"type":"text","id":"focal","label":"Advanced: image style","info":"e.g. object-position: 70% 30%"}]}],"presets":[{"name":"VS · Hero slider","blocks":[{"type":"slide"},{"type":"slide"},{"type":"slide"}]}]}
+{% endschema %}

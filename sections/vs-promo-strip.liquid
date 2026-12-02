@@ -1,0 +1,12 @@
+<div class="vs-promo vs-section--{{ section.settings.background }}">
+  <div class="vs-promo__inner">
+    {%- for block in section.blocks -%}
+      <p class="vs-promo__item" {{ block.shopify_attributes }}>{% render 'vs-icon', name: block.settings.icon %}<span>{{ block.settings.text }}</span></p>
+    {%- endfor -%}
+    {%- if section.settings.button_label != blank -%}<a class="vs-btn vs-btn--gold" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.button_label }}</a>{%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{"name":"VS · Offer strip","tag":"section","class":"vs-shopify-section","max_blocks":4,"settings":[{"type":"text","id":"button_label","label":"Button label","default":"Shop now"},{"type":"url","id":"link","label":"Button link"},{"type":"select","id":"background","label":"Background","default":"wine","options":[{"value":"ivory","label":"Ivory"},{"value":"cream","label":"Cream"},{"value":"wine","label":"Wine"},{"value":"dark","label":"Deep wine"}]}],"blocks":[{"type":"offer","name":"Offer","settings":[{"type":"select","id":"icon","label":"Icon","default":"sparkle","options":[{"value":"truck","label":"Truck"},{"value":"return","label":"Return"},{"value":"shield","label":"Shield"},{"value":"star","label":"Star"},{"value":"check","label":"Check"},{"value":"lock","label":"Lock"},{"value":"badge","label":"Badge"},{"value":"chat","label":"Chat"},{"value":"whatsapp","label":"Whatsapp"},{"value":"sparkle","label":"Sparkle"},{"value":"heart","label":"Heart"},{"value":"clock","label":"Clock"}]},{"type":"inline_richtext","id":"text","label":"Text","default":"Free shipping on orders above ₹1,999"}]}],"presets":[{"name":"VS · Offer strip","blocks":[{"type":"offer"}]}]}
+{% endschema %}

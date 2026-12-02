@@ -15,7 +15,7 @@
             <a class="vs-cat" href="{{ url }}">
               <span class="vs-cat__frame">{% render 'vs-media', image: img, alt: label, sizes: '260px', class: 'vs-zoom', placeholder: 'collection-apparel-1' %}</span>
               <span class="vs-pill vs-eb">{{ label }}</span>
-              {%- if block.settings.subtitle != blank -%}<span class="vs-cat__sub">{{ block.settings.subtitle }}</span>{%- endif -%}
+              {%- if block.settings.subtitle != blank -%}<span class="vs-cat__sub">{{ block.settings.subtitle }}</span>{%- elsif c != blank -%}<span class="vs-cat__sub">{{ c.products_count }} styles</span>{%- endif -%}
             </a>
           </li>
         {%- endfor -%}

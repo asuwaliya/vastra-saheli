@@ -1,6 +1,6 @@
 {%- doc -%}
-  Vastra Saheli product card: arch-free 3:4 image with hover swap,
-  discount/new badge, type, title, rating and price.
+  Vastra Saheli product card: 3:4 image with hover swap, discount/new badge,
+  type, title, rating, price and a size-required quick add.
 
   @param {object} product - Shopify product
   @param {string} [sizes] - Image sizes attribute
@@ -45,5 +45,22 @@
         <span>Save {{ product.compare_at_price | minus: product.price | money_without_trailing_zeros }}</span>
       {%- endif -%}
     </div>
+    {%- if product.available -%}
+      {%- form 'product', product, class: 'vs-card__add' -%}
+        {%- if product.variants.size == 1 -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        {%- else -%}
+          <fieldset class="vs-card__sizes">
+            <legend class="vs-visually-hidden">Choose {{ product.options.first | default: 'size' }} for {{ product.title }}</legend>
+            {%- for v in product.variants limit: 8 -%}
+              <label class="vs-chip"><input type="radio" name="id" value="{{ v.id }}" required{% unless v.available %} disabled{% endunless %}><span>{{ v.title }}</span></label>
+            {%- endfor -%}
+          </fieldset>
+        {%- endif -%}
+        <button type="submit" class="vs-btn vs-btn--wine vs-card__btn">Add to bag <span class="vs-visually-hidden">{{ product.title }}</span></button>
+      {%- endform -%}
+    {%- else -%}
+      <span class="vs-card__soldout">Sold out</span>
+    {%- endif -%}
   </div>
 </article>

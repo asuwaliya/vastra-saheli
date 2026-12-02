@@ -223,10 +223,10 @@
             "vs_offers": {
               "type": "vs-offers",
               "settings": {
-                "heading": "Available offers",
-                "offer_1": "<b>FESTIVE10</b> — 10% off on orders above ₹4,999",
-                "offer_2": "Free shipping on prepaid orders above ₹1,999",
-                "offer_3": ""
+                "heading": "Why shop with us",
+                "offer_1": "<b>Free shipping</b> on orders above ₹1,999",
+                "offer_2": "<b>Easy 7-day returns</b> & size exchange",
+                "offer_3": "<b>100% secure</b> prepaid checkout"
               }
             },
             "vs_size": {
