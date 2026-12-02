@@ -485,3 +485,45 @@ h5, h6, .h5, .h6 { font-family: var(--vs-font-body); font-weight: 500; letter-sp
 
 /* size-guide link icon */
 .vs-help > svg { width: 20px; height: 20px; flex: 0 0 auto; }
+
+/* Size must be chosen before buying */
+.vs-size-unpicked .variant-option--buttons .variant-option__button-label:has(input:checked) {
+  background: transparent !important; color: inherit !important; border-color: var(--vs-line) !important;
+  --color-selected-variant-background: transparent; --color-selected-variant-text: inherit;
+}
+.vs-size-unpicked .variant-option--buttons .variant-option__button-label:has(input:checked) * { color: var(--vs-ink) !important; }
+.vs-size-unpicked .add-to-cart-button,
+.vs-size-unpicked shopify-accelerated-checkout,
+.vs-size-unpicked .shopify-payment-button { opacity: .55; }
+.vs-size-unpicked shopify-accelerated-checkout,
+.vs-size-unpicked .shopify-payment-button { pointer-events: none; }
+.vs-size-msg { margin: 10px 0 0; color: var(--vs-sale); font-size: 14px; font-weight: 500; font-family: var(--vs-font-body); }
+.vs-size-error .variant-option__button-label { border-color: var(--vs-sale) !important; }
+.vs-size-error { animation: vs-shake .35s; }
+@keyframes vs-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .vs-size-error { animation: none; } }
+
+/* Spotlight image links to the product */
+.vs-spot__link { position: absolute; inset: 0; z-index: 0; }
+.vs-spot__shade, .vs-spot__top, .vs-hotspot { pointer-events: none; }
+.vs-hotspot__btn, .vs-hotspot__tip { pointer-events: auto; }
+.vs-spot__top, .vs-spot__info, .vs-hotspot { z-index: 1; }
+
+/* Keep faces in frame on wide crops */
+.vs-occ__panel img, .vs-hero__media img { object-position: center 30%; }
+.vs-budget img, .vs-cat img, .vs-ig__item img { object-position: center 20%; }
+
+/* Product reviews */
+.vs-reviews__summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; }
+.vs-reviews__avg { font-family: var(--vs-font-display); font-size: 56px; line-height: 1; color: var(--vs-wine); }
+.vs-reviews__grid { width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; list-style: none; margin: 0; padding: 0; }
+.vs-rev { background: #fff; border: 1px solid var(--vs-line); padding: 24px; display: flex; flex-direction: column; gap: 12px; margin: 0; }
+.vs-rev__head { display: flex; gap: 12px; align-items: center; }
+.vs-rev__avatar { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; flex: 0 0 auto; background: var(--vs-cream); }
+.vs-rev__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.vs-rev__name { font-weight: 500; font-size: 15px; }
+.vs-rev__meta { font-size: 12px; color: var(--vs-muted); }
+.vs-rev__title { font-family: var(--vs-font-display); font-size: 20px; font-weight: 600; margin: 0; }
+.vs-rev p { margin: 0; font-size: 15px; line-height: 1.6; color: #4E4440; }
+.vs-rev__verified { color: var(--vs-success); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+

@@ -10,7 +10,7 @@
             assign rank = forloop.index | prepend: '0' | slice: -2, 2
           -%}
           <div class="vs-spot__panel" data-vs-panel="{{ block.id }}" id="spot-{{ block.id }}"{% unless forloop.first %} hidden{% endunless %}>
-            {% render 'vs-media', image: p.featured_image, alt: p.title, sizes: '(min-width: 990px) 60vw, 100vw', placeholder: 'product-apparel-2' %}
+            {% render 'vs-media', image: p.featured_image, alt: p.title, sizes: '(min-width: 990px) 60vw, 100vw', placeholder: 'product-apparel-2' %}{%- if p != blank -%}<a class="vs-spot__link" href="{{ p.url }}" tabindex="-1" aria-hidden="true"></a>{%- endif -%}
             <div class="vs-spot__shade"></div>
             <div class="vs-spot__top">
               <span class="vs-spot__rank" aria-hidden="true">#{{ rank }}</span>
@@ -49,7 +49,7 @@
                       <legend>{{ p.options.first | default: 'Size' }}</legend>
                       {%- for v in p.variants limit: 8 -%}
                         <label class="vs-size-opt">
-                          <input type="radio" name="id" value="{{ v.id }}"{% if v.id == p.selected_or_first_available_variant.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %}>
+                          <input type="radio" name="id" value="{{ v.id }}" required{% unless v.available %} disabled{% endunless %}>
                           <span>{{ v.title }}</span>
                         </label>
                       {%- endfor -%}

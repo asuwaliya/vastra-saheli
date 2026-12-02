@@ -1,0 +1,39 @@
+<section class="vs-section vs-section--{{ section.settings.background }}" style="--vs-pad-top: {{ section.settings.padding_top }}px; --vs-pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="vs-wrap">
+    {% render 'vs-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading %}
+    {%- if section.blocks.size > 0 -%}
+      {%- liquid
+        assign total = 0
+        for block in section.blocks
+          assign total = total | plus: block.settings.rating
+        endfor
+        assign avg = total | times: 1.0 | divided_by: section.blocks.size | round: 1
+      -%}
+      <div class="vs-reviews__summary">
+        <span class="vs-reviews__avg">{{ avg }}</span>
+        <span>{% render 'vs-stars', rating: avg %}<br><span style="font-size: 14px; color: var(--vs-muted);">Based on {{ section.blocks.size }} review{% if section.blocks.size != 1 %}s{% endif %}</span></span>
+      </div>
+      <ul class="vs-reviews__grid" role="list">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>
+            <figure class="vs-rev">
+              <div class="vs-rev__head">
+                {%- if block.settings.image != blank -%}<span class="vs-rev__avatar">{{ block.settings.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: block.settings.name }}</span>{%- endif -%}
+                <span><span class="vs-rev__name">{{ block.settings.name }}</span><br><span class="vs-rev__meta">{{ block.settings.city }}{% if block.settings.date != blank %} · {{ block.settings.date }}{% endif %}</span></span>
+              </div>
+              {% render 'vs-stars', rating: block.settings.rating %}
+              {%- if block.settings.title != blank -%}<h3 class="vs-rev__title">{{ block.settings.title }}</h3>{%- endif -%}
+              <blockquote style="margin: 0;"><p>{{ block.settings.text }}</p></blockquote>
+              {%- if block.settings.verified -%}<span class="vs-rev__verified">✓ Verified buyer</span>{%- endif -%}
+            </figure>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{"name":"VS · Product reviews","tag":"div","class":"vs-shopify-section","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Customer love"},{"type":"inline_richtext","id":"heading","label":"Heading","default":"What our Sahelis say"},{"type":"select","id":"background","label":"Background","default":"cream","options":[{"value":"ivory","label":"Ivory"},{"value":"cream","label":"Cream"},{"value":"wine","label":"Wine"},{"value":"dark","label":"Deep wine"}]},{"type":"header","content":"Spacing"},{"type":"range","id":"padding_top","label":"Top padding","min":0,"max":160,"step":8,"unit":"px","default":80},{"type":"range","id":"padding_bottom","label":"Bottom padding","min":0,"max":160,"step":8,"unit":"px","default":80}],"blocks":[{"type":"review","name":"Review","settings":[{"type":"text","id":"name","label":"Customer name","default":"Priya S."},{"type":"text","id":"city","label":"City","default":"Jaipur"},{"type":"text","id":"date","label":"Date","default":"November 2026"},{"type":"range","id":"rating","label":"Rating","min":1,"max":5,"step":1,"default":5},{"type":"text","id":"title","label":"Review title","default":"Beautiful work"},{"type":"textarea","id":"text","label":"Review","default":"The embroidery looks even better in person."},{"type":"image_picker","id":"image","label":"Customer photo","info":"Only with the customer's permission."},{"type":"checkbox","id":"verified","label":"Verified buyer","default":true}]}],"presets":[{"name":"VS · Product reviews","blocks":[{"type":"review"},{"type":"review"},{"type":"review"}]}]}
+{% endschema %}
+
