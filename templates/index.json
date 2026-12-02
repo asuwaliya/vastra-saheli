@@ -17,12 +17,14 @@
         "heading_tag": "h1",
         "subheading": "Handcrafted lehengas, sarees and suits for every celebration.",
         "button_label": "Shop new arrivals",
-        "button_link": "/collections/new-arrivals",
-        "button2_label": "Explore bridal",
-        "button2_link": "/collections/bridal",
+        "button_link": "shopify://collections/new-arrivals",
+        "button2_label": "Shop shararas",
+        "button2_link": "shopify://collections/shararas",
         "overlay": 100,
         "height": 680,
-        "height_mobile": 560
+        "height_mobile": 560,
+        "image": "shopify://shop_images/vs-hero-sharara-sage.jpg",
+        "image_mobile": "shopify://shop_images/vs-hero-mobile-sharara-sage.jpg"
       }
     },
     "trust": {
@@ -83,56 +85,65 @@
           "type": "category",
           "settings": {
             "label": "Lehengas",
-            "subtitle": "Explore"
+            "subtitle": "Explore",
+            "image": "shopify://shop_images/vs-sharara-sage-front.jpg"
           }
         },
         "category_2": {
           "type": "category",
           "settings": {
             "label": "Sarees",
-            "subtitle": "Explore"
+            "subtitle": "Explore",
+            "image": "shopify://shop_images/vs-sharara-sage-portrait.jpg"
           }
         },
         "category_3": {
           "type": "category",
           "settings": {
             "label": "3-Piece Suits",
-            "subtitle": "Explore"
+            "subtitle": "Explore",
+            "image": "shopify://shop_images/vs-sharara-sage-embroidery.jpg"
           }
         },
         "category_4": {
           "type": "category",
           "settings": {
             "label": "2-Piece Suits",
-            "subtitle": "Explore"
+            "subtitle": "Explore",
+            "image": "shopify://shop_images/vs-sharara-sage-dupatta.jpg"
           }
         },
         "category_5": {
           "type": "category",
           "settings": {
             "label": "Co-ord Sets",
-            "subtitle": "Explore"
+            "subtitle": "Explore",
+            "image": "shopify://shop_images/vs-insta-2.jpg"
           }
         },
         "category_6": {
           "type": "category",
           "settings": {
             "label": "Indo-Western",
-            "subtitle": "Explore"
+            "subtitle": "Explore",
+            "image": "shopify://shop_images/vs-insta-3.jpg"
           }
         },
         "category_7": {
           "type": "category",
           "settings": {
             "label": "Anarkalis",
-            "subtitle": "Explore"
+            "subtitle": "Explore",
+            "image": "shopify://shop_images/vs-insta-4.jpg"
           }
         },
         "category_8": {
           "type": "category",
           "settings": {
             "label": "Shararas",
-            "subtitle": "Explore"
+            "subtitle": "Explore",
+            "image": "shopify://shop_images/vs-insta-1.jpg",
+            "collection": "shararas"
           }
         }
       },
@@ -152,7 +163,7 @@
       "settings": {
         "eyebrow": "Fresh from the atelier",
         "heading": "Just Arrived",
-        "products_to_show": 8,
+        "products_to_show": 4,
         "columns": "4",
         "button_label": "View all",
         "background": "cream",
@@ -163,31 +174,41 @@
         "tab_1": {
           "type": "tab",
           "settings": {
-            "label": "All"
+            "label": "All",
+            "collection": "new-arrivals",
+            "image": "shopify://shop_images/vs-sharara-sage-portrait.jpg"
           }
         },
         "tab_2": {
           "type": "tab",
           "settings": {
-            "label": "Lehengas"
+            "label": "Shararas",
+            "collection": "shararas",
+            "image": "shopify://shop_images/vs-sharara-sage-front.jpg"
           }
         },
         "tab_3": {
           "type": "tab",
           "settings": {
-            "label": "Sarees"
+            "label": "Sangeet",
+            "collection": "sangeet",
+            "image": "shopify://shop_images/vs-insta-2.jpg"
           }
         },
         "tab_4": {
           "type": "tab",
           "settings": {
-            "label": "Suits"
+            "label": "Festive",
+            "collection": "festive",
+            "image": "shopify://shop_images/vs-sharara-sage-embroidery.jpg"
           }
         },
         "tab_5": {
           "type": "tab",
           "settings": {
-            "label": "Co-ords"
+            "label": "Wedding",
+            "collection": "wedding",
+            "image": "shopify://shop_images/vs-sharara-sage-dupatta.jpg"
           }
         }
       },
@@ -206,7 +227,7 @@
         "heading": "Our Best Sellers",
         "lead": "The pieces our Sahelis keep coming back for.",
         "button_label": "Shop all best sellers",
-        "button_link": "/collections/best-sellers",
+        "button_link": "shopify://collections/best-sellers",
         "background": "ivory",
         "padding_top": 96,
         "padding_bottom": 96
@@ -215,95 +236,53 @@
         "product_1": {
           "type": "product",
           "settings": {
-            "sold_text": "1.2k sold this month",
-            "hotspot1_label": "Hand zardozi",
-            "hotspot1_detail": "Over 40 hours of work",
-            "hotspot1_x": 40,
-            "hotspot1_y": 36,
-            "hotspot2_label": "Pure silk dupatta",
-            "hotspot2_detail": "",
-            "hotspot2_x": 60,
-            "hotspot2_y": 58
+            "product": "royal-embroidered-peplum-sharara-set",
+            "sold_text": "Bestseller",
+            "hotspot1_label": "Sequin & thread embroidery",
+            "hotspot1_detail": "On the peplum hem",
+            "hotspot1_x": 45,
+            "hotspot1_y": 58,
+            "hotspot2_label": "Scalloped dupatta",
+            "hotspot2_detail": "Embroidered border",
+            "hotspot2_x": 74,
+            "hotspot2_y": 40
           }
         },
         "product_2": {
           "type": "product",
           "settings": {
-            "sold_text": "980 sold this month",
-            "hotspot1_label": "Hand zardozi",
-            "hotspot1_detail": "Over 40 hours of work",
-            "hotspot1_x": 40,
-            "hotspot1_y": 36,
-            "hotspot2_label": "Pure silk dupatta",
-            "hotspot2_detail": "",
-            "hotspot2_x": 60,
-            "hotspot2_y": 58
+            "product": "royal-embroidered-peplum-sharara-set",
+            "sold_text": "Bestseller",
+            "hotspot1_label": "Sequin & thread embroidery",
+            "hotspot1_detail": "On the peplum hem",
+            "hotspot1_x": 45,
+            "hotspot1_y": 58,
+            "hotspot2_label": "Scalloped dupatta",
+            "hotspot2_detail": "Embroidered border",
+            "hotspot2_x": 74,
+            "hotspot2_y": 40
           }
         },
         "product_3": {
           "type": "product",
           "settings": {
-            "sold_text": "860 sold this month",
-            "hotspot1_label": "Hand zardozi",
-            "hotspot1_detail": "Over 40 hours of work",
-            "hotspot1_x": 40,
-            "hotspot1_y": 36,
-            "hotspot2_label": "Pure silk dupatta",
-            "hotspot2_detail": "",
-            "hotspot2_x": 60,
-            "hotspot2_y": 58
-          }
-        },
-        "product_4": {
-          "type": "product",
-          "settings": {
-            "sold_text": "740 sold this month",
-            "hotspot1_label": "Hand zardozi",
-            "hotspot1_detail": "Over 40 hours of work",
-            "hotspot1_x": 40,
-            "hotspot1_y": 36,
-            "hotspot2_label": "Pure silk dupatta",
-            "hotspot2_detail": "",
-            "hotspot2_x": 60,
-            "hotspot2_y": 58
-          }
-        },
-        "product_5": {
-          "type": "product",
-          "settings": {
-            "sold_text": "610 sold this month",
-            "hotspot1_label": "Hand zardozi",
-            "hotspot1_detail": "Over 40 hours of work",
-            "hotspot1_x": 40,
-            "hotspot1_y": 36,
-            "hotspot2_label": "Pure silk dupatta",
-            "hotspot2_detail": "",
-            "hotspot2_x": 60,
-            "hotspot2_y": 58
-          }
-        },
-        "product_6": {
-          "type": "product",
-          "settings": {
-            "sold_text": "540 sold this month",
-            "hotspot1_label": "Hand zardozi",
-            "hotspot1_detail": "Over 40 hours of work",
-            "hotspot1_x": 40,
-            "hotspot1_y": 36,
-            "hotspot2_label": "Pure silk dupatta",
-            "hotspot2_detail": "",
-            "hotspot2_x": 60,
-            "hotspot2_y": 58
+            "product": "royal-embroidered-peplum-sharara-set",
+            "sold_text": "Bestseller",
+            "hotspot1_label": "Sequin & thread embroidery",
+            "hotspot1_detail": "On the peplum hem",
+            "hotspot1_x": 45,
+            "hotspot1_y": 58,
+            "hotspot2_label": "Scalloped dupatta",
+            "hotspot2_detail": "Embroidered border",
+            "hotspot2_x": 74,
+            "hotspot2_y": 40
           }
         }
       },
       "block_order": [
         "product_1",
         "product_2",
-        "product_3",
-        "product_4",
-        "product_5",
-        "product_6"
+        "product_3"
       ]
     },
     "budget": {
@@ -322,7 +301,8 @@
             "eyebrow": "Under",
             "price": "₹2,999",
             "note": "Everyday kurtas & co-ords",
-            "link": "/collections/all?filter.v.price.lte=2999"
+            "link": "/collections/all?filter.v.price.lte=2999",
+            "image": "shopify://shop_images/vs-insta-1.jpg"
           }
         },
         "tier_2": {
@@ -331,7 +311,8 @@
             "eyebrow": "Under",
             "price": "₹4,999",
             "note": "Festive suits & sarees",
-            "link": "/collections/all?filter.v.price.lte=4999"
+            "link": "/collections/all?filter.v.price.lte=4999",
+            "image": "shopify://shop_images/vs-sharara-sage-front.jpg"
           }
         },
         "tier_3": {
@@ -340,7 +321,8 @@
             "eyebrow": "Under",
             "price": "₹9,999",
             "note": "Anarkalis & shararas",
-            "link": "/collections/all?filter.v.price.lte=9999"
+            "link": "/collections/all?filter.v.price.lte=9999",
+            "image": "shopify://shop_images/vs-insta-2.jpg"
           }
         },
         "tier_4": {
@@ -349,7 +331,8 @@
             "eyebrow": "Under",
             "price": "₹19,999",
             "note": "Statement lehengas",
-            "link": "/collections/all?filter.v.price.lte=19999"
+            "link": "/collections/all?filter.v.price.lte=19999",
+            "image": "shopify://shop_images/vs-insta-4.jpg"
           }
         },
         "tier_5": {
@@ -358,7 +341,8 @@
             "eyebrow": "Above",
             "price": "₹20,000",
             "note": "Bridal couture",
-            "link": "/collections/all?filter.v.price.gte=20000"
+            "link": "/collections/all?filter.v.price.gte=20000",
+            "image": "shopify://shop_images/vs-sharara-sage-portrait.jpg"
           }
         }
       },
@@ -386,7 +370,10 @@
             "title": "Wedding",
             "script": "for the big day",
             "description": "Heirloom lehengas and silk sarees, hand-embellished for the day you'll remember forever.",
-            "button_label": "Shop the edit"
+            "button_label": "Shop the edit",
+            "image": "shopify://shop_images/vs-occasion-banner-sage.jpg",
+            "card_image": "shopify://shop_images/vs-sharara-sage-dupatta.jpg",
+            "collection": "wedding"
           }
         },
         "occasion_2": {
@@ -395,7 +382,10 @@
             "title": "Sangeet",
             "script": "dance the night",
             "description": "Flared shararas and twirl-ready lehengas with mirror work that catches every light.",
-            "button_label": "Shop the edit"
+            "button_label": "Shop the edit",
+            "image": "shopify://shop_images/vs-occasion-banner-sage.jpg",
+            "card_image": "shopify://shop_images/vs-sharara-sage-front.jpg",
+            "collection": "sangeet"
           }
         },
         "occasion_3": {
@@ -404,7 +394,9 @@
             "title": "Mehendi",
             "script": "sunlit & joyful",
             "description": "Breezy greens and marigold yellows in airy fabrics for long afternoon celebrations.",
-            "button_label": "Shop the edit"
+            "button_label": "Shop the edit",
+            "image": "shopify://shop_images/vs-occasion-banner-sage.jpg",
+            "card_image": "shopify://shop_images/vs-insta-3.jpg"
           }
         },
         "occasion_4": {
@@ -413,7 +405,10 @@
             "title": "Festive",
             "script": "lights & celebration",
             "description": "Diwali, Eid and Teej-ready suits and sarees in rich jewel tones.",
-            "button_label": "Shop the edit"
+            "button_label": "Shop the edit",
+            "image": "shopify://shop_images/vs-occasion-banner-sage.jpg",
+            "card_image": "shopify://shop_images/vs-sharara-sage-embroidery.jpg",
+            "collection": "festive"
           }
         },
         "occasion_5": {
@@ -422,7 +417,9 @@
             "title": "Office",
             "script": "polished everyday",
             "description": "Elegant kurta sets and co-ords that move from desk to dinner.",
-            "button_label": "Shop the edit"
+            "button_label": "Shop the edit",
+            "image": "shopify://shop_images/vs-occasion-banner-sage.jpg",
+            "card_image": "shopify://shop_images/vs-sharara-sage-portrait.jpg"
           }
         }
       },
@@ -444,7 +441,8 @@
         "text": "<p>Every Vastra Saheli piece is cut, embroidered and finished by artisan families across Lucknow, Jaipur and Banaras — techniques passed down for generations, made for the way you live now.</p>",
         "background": "ivory",
         "padding_top": 96,
-        "padding_bottom": 96
+        "padding_bottom": 96,
+        "image": "shopify://shop_images/vs-craft-embroidery.jpg"
       },
       "blocks": {
         "stat_1": {
@@ -495,7 +493,8 @@
         "text": "<p>From Katan silk to Kanjeevaram, discover drapes chosen for their weave, weight and the way they fall.</p>",
         "background": "cream",
         "padding_top": 96,
-        "padding_bottom": 96
+        "padding_bottom": 96,
+        "image": "shopify://shop_images/vs-sharara-sage-portrait.jpg"
       },
       "blocks": {
         "tick_1": {
@@ -520,7 +519,7 @@
           "type": "button",
           "settings": {
             "label": "Shop sarees",
-            "link": "/collections/sarees",
+            "link": "shopify://collections/new-arrivals",
             "style": "wine"
           }
         }
@@ -577,7 +576,8 @@
             "rating": 5,
             "quote": "The embroidery is even more beautiful in person. I got compliments all night at my cousin's sangeet.",
             "name": "Priya S.",
-            "location": "Jaipur"
+            "location": "Jaipur",
+            "image": "shopify://shop_images/vs-insta-1.jpg"
           }
         },
         "review_6": {
@@ -586,7 +586,8 @@
             "rating": 5,
             "quote": "Fabric quality is superb and the fit was perfect using the size guide. Delivery was quicker than promised.",
             "name": "Ananya R.",
-            "location": "Bengaluru"
+            "location": "Bengaluru",
+            "image": "shopify://shop_images/vs-insta-2.jpg"
           }
         },
         "review_7": {
@@ -595,7 +596,8 @@
             "rating": 5,
             "quote": "The saree drapes beautifully and the blouse piece is generous. Packaging felt truly premium.",
             "name": "Meera K.",
-            "location": "Pune"
+            "location": "Pune",
+            "image": "shopify://shop_images/vs-insta-3.jpg"
           }
         },
         "review_8": {
@@ -604,7 +606,8 @@
             "rating": 5,
             "quote": "Ordered COD for my mother's birthday — she loved it. Support on WhatsApp was very helpful.",
             "name": "Fatima Z.",
-            "location": "Lucknow"
+            "location": "Lucknow",
+            "image": "shopify://shop_images/vs-insta-4.jpg"
           }
         },
         "review_9": {
@@ -613,7 +616,8 @@
             "rating": 5,
             "quote": "My go-to for office co-ords now. Comfortable, elegant and they wash well.",
             "name": "Sneha P.",
-            "location": "Mumbai"
+            "location": "Mumbai",
+            "image": "shopify://shop_images/vs-sharara-sage-portrait.jpg"
           }
         }
       },
@@ -717,7 +721,9 @@
           "settings": {
             "kind": "reel",
             "caption": "Customer styling a Vastra Saheli outfit",
-            "stat": "♥ 2.4k"
+            "stat": "♥ 2.4k",
+            "image": "shopify://shop_images/vs-insta-1.jpg",
+            "link": "/products/royal-embroidered-peplum-sharara-set"
           }
         },
         "post_2": {
@@ -725,7 +731,9 @@
           "settings": {
             "kind": "post",
             "caption": "Customer styling a Vastra Saheli outfit",
-            "stat": "♥ 1.8k"
+            "stat": "♥ 1.8k",
+            "image": "shopify://shop_images/vs-insta-2.jpg",
+            "link": "/products/royal-embroidered-peplum-sharara-set"
           }
         },
         "post_3": {
@@ -733,7 +741,9 @@
           "settings": {
             "kind": "reel",
             "caption": "Customer styling a Vastra Saheli outfit",
-            "stat": "♥ 3.1k"
+            "stat": "♥ 3.1k",
+            "image": "shopify://shop_images/vs-insta-3.jpg",
+            "link": "/products/royal-embroidered-peplum-sharara-set"
           }
         },
         "post_4": {
@@ -741,7 +751,9 @@
           "settings": {
             "kind": "post",
             "caption": "Customer styling a Vastra Saheli outfit",
-            "stat": "♥ 960"
+            "stat": "♥ 960",
+            "image": "shopify://shop_images/vs-insta-4.jpg",
+            "link": "/products/royal-embroidered-peplum-sharara-set"
           }
         },
         "post_5": {
@@ -749,7 +761,9 @@
           "settings": {
             "kind": "reel",
             "caption": "Customer styling a Vastra Saheli outfit",
-            "stat": "♥ 2.2k"
+            "stat": "♥ 2.2k",
+            "image": "shopify://shop_images/vs-sharara-sage-front.jpg",
+            "link": "/products/royal-embroidered-peplum-sharara-set"
           }
         },
         "post_6": {
@@ -757,7 +771,9 @@
           "settings": {
             "kind": "post",
             "caption": "Customer styling a Vastra Saheli outfit",
-            "stat": "♥ 1.3k"
+            "stat": "♥ 1.3k",
+            "image": "shopify://shop_images/vs-sharara-sage-embroidery.jpg",
+            "link": "/products/royal-embroidered-peplum-sharara-set"
           }
         },
         "post_7": {
@@ -765,7 +781,9 @@
           "settings": {
             "kind": "reel",
             "caption": "Customer styling a Vastra Saheli outfit",
-            "stat": "♥ 4.0k"
+            "stat": "♥ 4.0k",
+            "image": "shopify://shop_images/vs-sharara-sage-dupatta.jpg",
+            "link": "/products/royal-embroidered-peplum-sharara-set"
           }
         },
         "post_8": {
@@ -773,7 +791,9 @@
           "settings": {
             "kind": "post",
             "caption": "Customer styling a Vastra Saheli outfit",
-            "stat": "♥ 1.1k"
+            "stat": "♥ 1.1k",
+            "image": "shopify://shop_images/vs-sharara-sage-portrait.jpg",
+            "link": "/products/royal-embroidered-peplum-sharara-set"
           }
         }
       },
