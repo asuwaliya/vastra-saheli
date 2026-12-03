@@ -571,3 +571,23 @@ html:not(.vs-size-picked) .vs-size-guard .shopify-payment-button { pointer-event
 .vs-card__btn { width: 100%; min-height: 44px; padding: 0 12px; }
 .vs-card__soldout { font-size: 13px; color: var(--vs-muted); }
 
+
+/* Brand identity logo (Dec 2026) */
+.vs-logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; line-height: 1; }
+.vs-logo__icon { width: 54px; height: 54px; flex: 0 0 auto; }
+.vs-logo__text { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.vs-logo__word { display: block; height: 28px; width: auto; }
+.vs-logo__tagline { font-family: var(--vs-font-body); font-weight: 400; font-size: 9px; letter-spacing: .55em; text-transform: uppercase; color: #8A6A2A; white-space: nowrap; }
+.vs-logo .vs-logo__a { fill: #5A1027; }
+.vs-logo .vs-logo__b { fill: #B98E6A; }
+.vs-logo--dark .vs-logo__a { fill: #F6E7CC; }
+.vs-logo--dark .vs-logo__b { fill: #C9A27A; }
+.vs-logo--dark .vs-logo__tagline { color: #C9A27A; }
+.vs-logo--sm .vs-logo__icon { width: 38px; height: 38px; }
+.vs-logo--sm .vs-logo__word { height: 20px; }
+@media (max-width: 749px) {
+  .vs-logo { gap: 8px; }
+  .vs-logo__icon { width: 36px; height: 36px; }
+  .vs-logo__word { height: 17px; }
+  .vs-logo__tagline { font-size: 7px; letter-spacing: .45em; }
+}

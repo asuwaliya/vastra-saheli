@@ -94,10 +94,12 @@
     "palette_selected_variant_text": "#FBF7F0",
     "palette_variant_background": "#FFFFFF",
     "palette_input_background": "#FFFFFF",
-    "vs_tagline": "Ethnic Couture",
+    "vs_tagline": "The Traditional Wardrobe",
     "vs_use_brand_fonts": true,
     "vs_show_whatsapp": true,
-    "vs_free_shipping_over": "1999"
+    "vs_free_shipping_over": "1999",
+    "favicon": "shopify://shop_images/vs-favicon.png",
+    "vs_color_wine_deep": "#2B0710"
   },
   "presets": {
     "Default": {
