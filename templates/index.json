@@ -114,7 +114,7 @@
     "categories": {
       "type": "vs-category-rail",
       "settings": {
-        "eyebrow": "Curated for you",
+        "eyebrow": "Suits, kurtis & sets for every day",
         "heading": "Shop by Category",
         "background": "ivory",
         "padding_top": 96,
@@ -124,8 +124,8 @@
         "category_1": {
           "type": "category",
           "settings": {
-            "label": "Lehengas",
-            "collection": "lehengas",
+            "label": "Kurtis",
+            "collection": "kurtis",
             "image": "shopify://shop_images/demo-p18682269.jpg",
             "subtitle": ""
           }
@@ -133,31 +133,13 @@
         "category_2": {
           "type": "category",
           "settings": {
-            "label": "Sarees",
-            "collection": "sarees",
+            "label": "Kurta Sets",
+            "collection": "2-piece-suits",
             "image": "shopify://shop_images/demo-p10336676.jpg",
             "subtitle": ""
           }
         },
         "category_3": {
-          "type": "category",
-          "settings": {
-            "label": "Anarkalis",
-            "collection": "anarkalis",
-            "image": "shopify://shop_images/demo-p10336597.jpg",
-            "subtitle": ""
-          }
-        },
-        "category_4": {
-          "type": "category",
-          "settings": {
-            "label": "Shararas",
-            "collection": "shararas",
-            "image": "shopify://shop_images/vs-sharara-sage-front.jpg",
-            "subtitle": ""
-          }
-        },
-        "category_5": {
           "type": "category",
           "settings": {
             "label": "3-Piece Suits",
@@ -166,30 +148,39 @@
             "subtitle": ""
           }
         },
+        "category_4": {
+          "type": "category",
+          "settings": {
+            "label": "Co-ord Sets",
+            "collection": "co-ord-sets",
+            "image": "shopify://shop_images/demo-p18716785.jpg",
+            "subtitle": ""
+          }
+        },
+        "category_5": {
+          "type": "category",
+          "settings": {
+            "label": "Anarkali Suits",
+            "collection": "anarkalis",
+            "image": "shopify://shop_images/demo-p10336597.jpg",
+            "subtitle": ""
+          }
+        },
         "category_6": {
           "type": "category",
           "settings": {
-            "label": "Bridal",
-            "collection": "bridal",
-            "image": "shopify://shop_images/demo-p18682272.jpg",
+            "label": "Farshi Suits",
+            "collection": "farshi-suits",
+            "image": "shopify://shop_images/demo-p18716782.jpg",
             "subtitle": ""
           }
         },
         "category_7": {
           "type": "category",
           "settings": {
-            "label": "Mehendi Edit",
-            "collection": "mehendi",
-            "image": "shopify://shop_images/demo-p18716785.jpg",
-            "subtitle": ""
-          }
-        },
-        "category_8": {
-          "type": "category",
-          "settings": {
-            "label": "Festive Edit",
-            "collection": "festive",
-            "image": "shopify://shop_images/demo-p18716782.jpg",
+            "label": "Sharara Sets",
+            "collection": "shararas",
+            "image": "shopify://shop_images/vs-sharara-sage-front.jpg",
             "subtitle": ""
           }
         }
@@ -201,8 +192,7 @@
         "category_4",
         "category_5",
         "category_6",
-        "category_7",
-        "category_8"
+        "category_7"
       ]
     },
     "just_arrived": {
@@ -526,7 +516,8 @@
         "occasion_3",
         "occasion_4",
         "occasion_5"
-      ]
+      ],
+      "disabled": true
     },
     "craft": {
       "type": "vs-image-text",
@@ -950,18 +941,18 @@
   },
   "order": [
     "hero",
-    "trust",
     "categories",
-    "just_arrived",
     "best_sellers",
-    "budget",
     "offer",
-    "occasions",
     "craft",
-    "saree_story",
+    "just_arrived",
+    "trust",
+    "instagram",
+    "budget",
     "reviews",
     "confidence",
-    "instagram",
-    "newsletter"
+    "saree_story",
+    "newsletter",
+    "occasions"
   ]
 }

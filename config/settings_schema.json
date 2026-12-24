@@ -103,6 +103,28 @@
         "id": "vs_tracking_url",
         "label": "Order tracking page URL",
         "info": "Your Shiprocket tracking page, e.g. https://yourstore.shiprocket.co/tracking"
+      },
+      {
+        "type": "select",
+        "id": "vs_logo_style",
+        "label": "Logo style",
+        "options": [
+          {
+            "value": "script",
+            "label": "vastra – SAHELI – (new)"
+          },
+          {
+            "value": "classic",
+            "label": "व icon + VASTRASAHELI"
+          }
+        ],
+        "default": "script"
+      },
+      {
+        "type": "font_picker",
+        "id": "vs_logo_font",
+        "label": "Logo font (new style)",
+        "default": "playfair_display_n7"
       }
     ]
   },

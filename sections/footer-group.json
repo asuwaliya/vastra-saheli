@@ -14,18 +14,18 @@
     "vs_footer": {
       "type": "vs-footer",
       "settings": {
-        "menu_1": "footer",
+        "menu_1": "vs-footer-shop",
         "menu_1_heading": "Shop",
         "menu_2": "help",
         "menu_2_heading": "Help",
-        "menu_3": "about-menu",
-        "menu_3_heading": "About",
+        "menu_3": "legal",
+        "menu_3_heading": "Policies",
         "contact_heading": "Get in touch",
         "contact": "<p>WhatsApp: +91 [number]<br>Email: hello@[yourdomain]</p><p>Mon–Sat, 10am–7pm IST</p><p>[Registered address]</p>",
         "legal_menu": "legal",
         "copyright": "All rights reserved.",
         "show_payments": true,
-        "about": "Royal Indian ethnic wear for the modern woman — lehengas, sarees, suits and more, handcrafted by artisans across India."
+        "about": "Hand-finished suits, kurtis, co-ord sets and anarkalis — made for the women who carry tradition with grace. Designed in Indore."
       }
     }
   },

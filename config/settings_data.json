@@ -99,7 +99,9 @@
     "vs_show_whatsapp": true,
     "vs_free_shipping_over": "1999",
     "favicon": "shopify://shop_images/vs-favicon.png",
-    "vs_color_wine_deep": "#2B0710"
+    "vs_color_wine_deep": "#2B0710",
+    "vs_logo_style": "script",
+    "vs_logo_font": "playfair_display_n7"
   },
   "presets": {
     "Default": {

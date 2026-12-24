@@ -591,3 +591,13 @@ html:not(.vs-size-picked) .vs-size-guard .shopify-payment-button { pointer-event
   .vs-logo__word { height: 17px; }
   .vs-logo__tagline { font-size: 7px; letter-spacing: .45em; }
 }
+
+/* New logo style (canvas, Dec 2026): vastra – SAHELI – */
+.vs-logo--script { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; line-height: 1; color: var(--vs-wine); }
+.vs-logo__script-name { font-family: var(--vs-font-logo, serif); font-weight: 700; font-size: 46px; letter-spacing: .08em; line-height: 1; }
+.vs-logo__script-rule { align-self: stretch; height: 2px; background: linear-gradient(90deg, transparent, currentColor 18%, currentColor 82%, transparent); }
+.vs-logo__script-sub { font-family: var(--vs-font-body); font-size: 10px; letter-spacing: .5em; padding-left: .5em; color: var(--vs-gold-dark); white-space: nowrap; }
+.vs-logo--script.vs-logo--dark { color: #FBF7F0; }
+.vs-logo--script.vs-logo--dark .vs-logo__script-sub { color: #C29A4A; }
+.vs-logo--script.vs-logo--sm .vs-logo__script-name { font-size: 32px; }
+@media (max-width: 749px) { .vs-logo__script-name { font-size: 32px; } .vs-logo__script-sub { font-size: 8px; } }
