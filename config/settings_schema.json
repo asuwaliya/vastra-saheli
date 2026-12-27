@@ -125,6 +125,22 @@
         "id": "vs_logo_font",
         "label": "Logo font (new style)",
         "default": "playfair_display_n7"
+      },
+      {
+        "type": "header",
+        "content": "Home page SEO"
+      },
+      {
+        "type": "text",
+        "id": "vs_seo_home_title",
+        "label": "Home page title (Google)",
+        "info": "About 50–60 characters. Used when Online Store › Preferences has no title."
+      },
+      {
+        "type": "textarea",
+        "id": "vs_seo_home_description",
+        "label": "Home page meta description",
+        "info": "About 140–155 characters. Used when Online Store › Preferences has no description."
       }
     ]
   },

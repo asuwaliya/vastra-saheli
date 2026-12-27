@@ -24,9 +24,9 @@
             "image": "shopify://shop_images/vs-hero-sharara-sage.jpg",
             "image_mobile": "shopify://shop_images/vs-hero-mobile-sharara-sage.jpg",
             "link": "shopify://collections/new-arrivals",
-            "eyebrow": "The Festive Edit 2026",
-            "heading": "Draped in <em>royal</em> elegance",
-            "subheading": "Handcrafted lehengas, sarees and suits for every celebration.",
+            "eyebrow": "Suits · Kurtis · Co-ord Sets",
+            "heading": "Ethnic wear made for <em>every saheli</em>",
+            "subheading": "Hand-finished in Indore and priced for real life — from everyday kurtis to festive sharara sets. Free shipping above ₹1,999.",
             "button_label": "Shop new arrivals",
             "overlay": 100,
             "focal": ""
@@ -37,11 +37,11 @@
           "settings": {
             "image": "shopify://shop_images/demo-p36497433.jpg",
             "image_mobile": "shopify://shop_images/demo-p10336676.jpg",
-            "link": "shopify://collections/sarees",
-            "eyebrow": "Six yards of grace",
-            "heading": "Sarees for every celebration",
-            "subheading": "Silk, tissue and festive drapes with blouse pieces.",
-            "button_label": "Shop sarees",
+            "link": "shopify://collections/festive",
+            "eyebrow": "The Festive Edit",
+            "heading": "Suits that steal the <em>sangeet</em>",
+            "subheading": "Anarkali, sharara and farshi suits with dupattas — with an easy 7-day size exchange.",
+            "button_label": "Shop festive suits",
             "overlay": 90,
             "focal": "transform: scaleX(-1);"
           }
@@ -51,11 +51,11 @@
           "settings": {
             "image": "shopify://shop_images/demo-p36497434.jpg",
             "image_mobile": "shopify://shop_images/demo-p18682272.jpg",
-            "link": "shopify://collections/wedding",
-            "eyebrow": "Shaadi season",
-            "heading": "The Wedding Edit",
-            "subheading": "Lehengas and sarees for every function, from mehendi to reception.",
-            "button_label": "Shop the edit",
+            "link": "shopify://collections/kurtis",
+            "eyebrow": "Everyday elegance",
+            "heading": "Kurtis & co-ords for <em>every day</em>",
+            "subheading": "Breathable fabrics and easy silhouettes for work, college and weekends.",
+            "button_label": "Shop kurtis",
             "overlay": 90,
             "focal": "transform: scaleX(-1);"
           }
@@ -115,7 +115,7 @@
       "type": "vs-category-rail",
       "settings": {
         "eyebrow": "Suits, kurtis & sets for every day",
-        "heading": "Shop by Category",
+        "heading": "Shop Ethnic Wear by Category",
         "background": "ivory",
         "padding_top": 96,
         "padding_bottom": 96
@@ -198,8 +198,8 @@
     "just_arrived": {
       "type": "vs-product-tabs",
       "settings": {
-        "eyebrow": "Fresh from the atelier",
-        "heading": "Just Arrived",
+        "eyebrow": "Fresh this week",
+        "heading": "New Ethnic Wear Arrivals",
         "products_to_show": 8,
         "columns": "4",
         "button_label": "View all",
@@ -261,8 +261,8 @@
       "type": "vs-best-sellers",
       "settings": {
         "eyebrow": "Most loved",
-        "heading": "Our Best Sellers",
-        "lead": "The pieces our Sahelis keep coming back for.",
+        "heading": "Best-Selling Suits & Kurtis",
+        "lead": "The pieces our sahelis keep coming back for.",
         "button_label": "Shop all best sellers",
         "button_link": "shopify://collections/best-sellers",
         "background": "ivory",
@@ -373,7 +373,7 @@
     "budget": {
       "type": "vs-budget-rail",
       "settings": {
-        "eyebrow": "Luxury for every budget",
+        "eyebrow": "Style for every budget",
         "heading": "Shop by Budget",
         "background": "cream",
         "padding_top": 96,
@@ -384,9 +384,9 @@
           "type": "tier",
           "settings": {
             "eyebrow": "Under",
-            "price": "₹2,999",
-            "note": "Everyday kurtas & co-ords",
-            "link": "/collections/all?filter.v.price.lte=2999",
+            "price": "₹1,499",
+            "note": "Everyday kurtis",
+            "link": "/collections/all?filter.v.price.lte=1499",
             "image": "shopify://shop_images/demo-p10336623.jpg"
           }
         },
@@ -394,9 +394,9 @@
           "type": "tier",
           "settings": {
             "eyebrow": "Under",
-            "price": "₹4,999",
-            "note": "Festive suits & sarees",
-            "link": "/collections/all?filter.v.price.lte=4999",
+            "price": "₹1,999",
+            "note": "Kurta & co-ord sets",
+            "link": "/collections/all?filter.v.price.lte=1999",
             "image": "shopify://shop_images/demo-p10336597.jpg"
           }
         },
@@ -404,9 +404,9 @@
           "type": "tier",
           "settings": {
             "eyebrow": "Under",
-            "price": "₹9,999",
-            "note": "Anarkalis & shararas",
-            "link": "/collections/all?filter.v.price.lte=9999",
+            "price": "₹2,999",
+            "note": "3-piece & anarkali suits",
+            "link": "/collections/all?filter.v.price.lte=2999",
             "image": "shopify://shop_images/demo-p18716785.jpg"
           }
         },
@@ -414,9 +414,9 @@
           "type": "tier",
           "settings": {
             "eyebrow": "Under",
-            "price": "₹19,999",
-            "note": "Statement lehengas",
-            "link": "/collections/all?filter.v.price.lte=19999",
+            "price": "₹4,999",
+            "note": "Festive sharara & farshi sets",
+            "link": "/collections/all?filter.v.price.lte=4999",
             "image": "shopify://shop_images/demo-p18682269.jpg"
           }
         },
@@ -424,9 +424,9 @@
           "type": "tier",
           "settings": {
             "eyebrow": "Above",
-            "price": "₹20,000",
-            "note": "Bridal couture",
-            "link": "/collections/all?filter.v.price.gte=20000",
+            "price": "₹5,000",
+            "note": "Occasion & wedding wear",
+            "link": "/collections/all?filter.v.price.gte=5000",
             "image": "shopify://shop_images/demo-p18682272.jpg"
           }
         }
@@ -525,8 +525,8 @@
         "frame": "offset",
         "reverse": false,
         "eyebrow": "Our craft",
-        "heading": "Made by hand, made to last",
-        "text": "<p>Every Vastra Saheli piece is cut, embroidered and finished by artisan families across Lucknow, Jaipur and Banaras — techniques passed down for generations, made for the way you live now.</p>",
+        "heading": "Hand-finished, checked twice",
+        "text": "<p>Every Vastra Saheli piece is chosen for its fabric, fall and finish, then checked by hand in Indore before it is packed for you — so what you see in the photos is what arrives at your door.</p>",
         "background": "ivory",
         "padding_top": 96,
         "padding_bottom": 96,
@@ -536,22 +536,22 @@
         "stat_1": {
           "type": "stat",
           "settings": {
-            "value": "200+",
-            "label": "Artisans"
+            "value": "7 days",
+            "label": "Easy returns"
           }
         },
         "stat_2": {
           "type": "stat",
           "settings": {
-            "value": "40 hrs",
-            "label": "Per bridal piece"
+            "value": "₹1,999+",
+            "label": "Free shipping"
           }
         },
         "stat_3": {
           "type": "stat",
           "settings": {
-            "value": "12",
-            "label": "Craft clusters"
+            "value": "2–3 days",
+            "label": "Dispatch"
           }
         },
         "button_4": {
@@ -575,10 +575,10 @@
       "settings": {
         "frame": "arch",
         "reverse": true,
-        "eyebrow": "The Saree Story",
-        "script": "six yards of poetry",
-        "heading": "Woven in Banaras, worn everywhere",
-        "text": "<p>From Katan silk to Kanjeevaram, discover drapes chosen for their weave, weight and the way they fall.</p>",
+        "eyebrow": "About Vastra Saheli",
+        "script": "your saheli for every celebration",
+        "heading": "Born in Indore, made for every saheli",
+        "text": "<p>Vastra Saheli brings traditional Indian craft and easy, modern silhouettes together — suits, kurtis, co-ord sets, anarkali, farshi and sharara sets for every day and every celebration. <em>Saheli</em> means friend, and that is how we dress you: honestly, comfortably and beautifully.</p>",
         "background": "cream",
         "padding_top": 96,
         "padding_bottom": 96,
@@ -588,26 +588,26 @@
         "tick_1": {
           "type": "tick",
           "settings": {
-            "text": "Silk Mark certified pure silks"
+            "text": "Hand-finished and quality checked in Indore"
           }
         },
         "tick_2": {
           "type": "tick",
           "settings": {
-            "text": "Pre-draped options available"
+            "text": "Free shipping above ₹1,999 across Madhya Pradesh"
           }
         },
         "tick_3": {
           "type": "tick",
           "settings": {
-            "text": "Blouse piece included"
+            "text": "Easy 7-day returns and size exchange"
           }
         },
         "button_4": {
           "type": "button",
           "settings": {
-            "label": "Shop sarees",
-            "link": "shopify://collections/sarees",
+            "label": "Our story",
+            "link": "/pages/about",
             "style": "wine"
           }
         }
@@ -719,7 +719,8 @@
         "review_7",
         "review_8",
         "review_9"
-      ]
+      ],
+      "disabled": true
     },
     "confidence": {
       "type": "vs-confidence",

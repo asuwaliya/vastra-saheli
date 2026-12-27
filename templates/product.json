@@ -606,6 +606,7 @@
         "review_2",
         "review_3"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "Customer love",
         "heading": "What our Sahelis say",

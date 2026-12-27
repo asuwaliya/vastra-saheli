@@ -101,7 +101,9 @@
     "favicon": "shopify://shop_images/vs-favicon.png",
     "vs_color_wine_deep": "#2B0710",
     "vs_logo_style": "script",
-    "vs_logo_font": "playfair_display_n7"
+    "vs_logo_font": "playfair_display_n7",
+    "vs_seo_home_title": "Women's Ethnic Wear Online – Suits, Kurtis & Co-ord Sets",
+    "vs_seo_home_description": "Shop suits, kurtis, co-ord sets, anarkali, farshi & sharara sets online. Hand-finished ethnic wear from Indore. Free shipping above ₹1,999, easy 7-day returns."
   },
   "presets": {
     "Default": {

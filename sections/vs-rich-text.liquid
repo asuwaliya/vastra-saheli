@@ -4,7 +4,7 @@
     <div style="width: 100%; max-width: {{ section.settings.width }}px; display: flex; flex-direction: column; gap: 18px; text-align: {{ section.settings.align }};">
       {%- if section.settings.heading != blank -%}<h2 class="vs-h2" style="font-size: 32px;">{{ section.settings.heading }}</h2>{%- endif -%}
       <div class="vs-rte" style="font-size: 16px; line-height: 1.75; color: #4E4440;">
-        {%- if section.settings.use_description and collection.description != blank -%}{{ collection.description }}{%- elsif section.settings.use_description and page.content != blank -%}{{ page.content }}{%- else -%}{{ section.settings.text }}{%- endif -%}
+        {%- if section.settings.use_description and collection.description != blank -%}{{ collection.description }}{%- elsif section.settings.use_description and page.content != blank -%}{{ page.content }}{%- elsif collection.metafields.custom.seo_content != blank -%}{{ collection.metafields.custom.seo_content.value }}{%- else -%}{{ section.settings.text }}{%- endif -%}
       </div>
     </div>
 
