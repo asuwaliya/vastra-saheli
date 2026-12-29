@@ -601,3 +601,17 @@ html:not(.vs-size-picked) .vs-size-guard .shopify-payment-button { pointer-event
 .vs-logo--script.vs-logo--dark .vs-logo__script-sub { color: #C29A4A; }
 .vs-logo--script.vs-logo--sm .vs-logo__script-name { font-size: 32px; }
 @media (max-width: 749px) { .vs-logo__script-name { font-size: 32px; } .vs-logo__script-sub { font-size: 8px; } }
+
+/* Category arches and budget cards: one aligned row on desktop (Dec 2026) */
+@media (min-width: 990px) {
+  .vs-rail--fit .vs-track { display: grid; grid-template-columns: repeat(var(--vs-cols, 6), minmax(0, 1fr)); gap: 20px; overflow: visible; }
+  .vs-rail--fit .vs-arr { display: none; }
+  .vs-rail--fit .vs-cat { width: 100%; }
+  .vs-rail--fit .vs-cat__frame { border-radius: 999px 999px 0 0; }
+  .vs-rail--fit .vs-cat__frame .vs-media { height: auto; aspect-ratio: 5 / 7; border-radius: 999px 999px 0 0; }
+  .vs-rail--fit .vs-cat .vs-pill { font-size: 11px; padding: 8px 14px; white-space: nowrap; }
+  .vs-rail--fit .vs-budget { width: 100%; height: auto; aspect-ratio: 7 / 11; border-radius: 999px 999px 0 0; }
+  .vs-rail--fit .vs-budget__ring { border-radius: 999px 999px 0 0; }
+  .vs-rail--fit .vs-budget__price { font-size: clamp(32px, 2.8vw, 46px); }
+  .vs-rail--fit .vs-budget__cta { padding: 8px 12px; letter-spacing: .12em; }
+}

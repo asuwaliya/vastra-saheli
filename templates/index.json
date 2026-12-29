@@ -406,7 +406,7 @@
           "settings": {
             "eyebrow": "Under",
             "price": "₹2,999",
-            "note": "3-piece & anarkali suits",
+            "note": "3-piece & Anarkali suits",
             "link": "/collections/all?filter.v.price.lte=2999",
             "image": "shopify://shop_images/demo-p18716785.jpg"
           }
@@ -430,11 +430,22 @@
             "link": "/collections/all?filter.v.price.gte=5000",
             "image": "shopify://shop_images/demo-p18682272.jpg"
           }
+        },
+        "tier_6": {
+          "type": "tier",
+          "settings": {
+            "eyebrow": "Under",
+            "price": "₹2,499",
+            "note": "Kurta sets & suits",
+            "link": "/collections/all?filter.v.price.lte=2499",
+            "image": "shopify://shop_images/vs-sharara-sage-front.jpg"
+          }
         }
       },
       "block_order": [
         "tier_1",
         "tier_2",
+        "tier_6",
         "tier_3",
         "tier_4",
         "tier_5"
@@ -999,7 +1010,7 @@
     "hero",
     "categories",
     "just_arrived",
-    "craft",
+    "saree_story",
     "best_grid",
     "offer",
     "budget",
@@ -1007,7 +1018,7 @@
     "trust",
     "confidence",
     "instagram",
-    "saree_story",
+    "craft",
     "newsletter",
     "best_sellers",
     "occasions"
