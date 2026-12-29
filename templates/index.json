@@ -219,32 +219,32 @@
         "tab_2": {
           "type": "tab",
           "settings": {
-            "label": "Lehengas",
-            "collection": "lehengas",
+            "label": "Kurtis",
+            "collection": "kurtis",
             "image": "shopify://shop_images/demo-p18682269.jpg"
           }
         },
         "tab_3": {
           "type": "tab",
           "settings": {
-            "label": "Sarees",
-            "collection": "sarees",
+            "label": "Kurta Sets",
+            "collection": "2-piece-suits",
             "image": "shopify://shop_images/demo-p10336676.jpg"
           }
         },
         "tab_4": {
           "type": "tab",
           "settings": {
-            "label": "Festive",
-            "collection": "festive",
+            "label": "Sharara Sets",
+            "collection": "shararas",
             "image": "shopify://shop_images/demo-p10336597.jpg"
           }
         },
         "tab_5": {
           "type": "tab",
           "settings": {
-            "label": "Bridal",
-            "collection": "bridal",
+            "label": "Festive",
+            "collection": "festive",
             "image": "shopify://shop_images/demo-p18682272.jpg"
           }
         }
@@ -368,7 +368,8 @@
         "product_4",
         "product_5",
         "product_6"
-      ]
+      ],
+      "disabled": true
     },
     "budget": {
       "type": "vs-budget-rail",
@@ -938,15 +939,69 @@
         "o1",
         "o2"
       ]
+    },
+    "best_grid": {
+      "type": "vs-product-tabs",
+      "settings": {
+        "eyebrow": "Most loved",
+        "heading": "Best-Selling Suits & Kurtis",
+        "lead": "The pieces our sahelis keep coming back for.",
+        "products_to_show": 8,
+        "columns": "4",
+        "button_label": "Shop all best sellers",
+        "background": "cream",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "bs_1": {
+          "type": "tab",
+          "settings": {
+            "label": "Best Sellers",
+            "collection": "best-sellers",
+            "image": "shopify://shop_images/vs-sharara-sage-front.jpg"
+          }
+        },
+        "bs_2": {
+          "type": "tab",
+          "settings": {
+            "label": "Festive Wear",
+            "collection": "festive",
+            "image": "shopify://shop_images/demo-p10336597.jpg"
+          }
+        },
+        "bs_3": {
+          "type": "tab",
+          "settings": {
+            "label": "Anarkali Suits",
+            "collection": "anarkalis",
+            "image": "shopify://shop_images/demo-p18716785.jpg"
+          }
+        },
+        "bs_4": {
+          "type": "tab",
+          "settings": {
+            "label": "3-Piece Suits",
+            "collection": "3-piece-suits",
+            "image": "shopify://shop_images/demo-p10336623.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "bs_1",
+        "bs_2",
+        "bs_3",
+        "bs_4"
+      ]
     }
   },
   "order": [
     "hero",
     "categories",
-    "best_sellers",
-    "offer",
     "just_arrived",
     "craft",
+    "best_grid",
+    "offer",
     "budget",
     "reviews",
     "trust",
@@ -954,6 +1009,7 @@
     "instagram",
     "saree_story",
     "newsletter",
+    "best_sellers",
     "occasions"
   ]
 }
